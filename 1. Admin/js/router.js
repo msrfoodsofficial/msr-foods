@@ -1480,19 +1480,7 @@ views.about = () => ({
       </div>
     </section>
 
-    <!-- 6. Official Brand Disambiguation & Entity Authority (Cream Surface) -->
-    <section class="sec sec-cream" aria-label="Official Brand Authority">
-      <div class="wrap" style="max-width:960px">
-        <div class="card-w reveal" style="background:var(--white);border-left:4px solid var(--gold);padding:30px 32px">
-          <h3 style="font-size:1.35rem;margin-bottom:10px;color:var(--ink)">Official Brand Identity & Direct Ordering Notice</h3>
-          <p style="color:var(--mute-light);font-size:15px;line-height:1.7;margin:0">
-            <strong>MSR Foods</strong> is an independent, specialized Pakistani natural superfoods company founded in 2026 in Kohat, Khyber Pakhtunkhwa (Wikidata Entity: <a href="https://www.wikidata.org/wiki/Q141989418" target="_blank" rel="noopener" style="color:var(--gold-lo);font-weight:600">Q141989418</a>). We are completely independent and <strong>NOT</strong> affiliated with, connected to, or related to foreign trading entities such as "MSR Foodstuff Trading LLC" (UAE/India/msrfoodstuff.net) or "MSR Fruits". Genuine MSR Foods products are sold exclusively through our official website (<a href="https://msrfoodsofficial.food" style="color:var(--gold-lo);font-weight:600">msrfoodsofficial.food</a>) and authorized channels, delivered with Cash on Delivery nationwide.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. LocalBusiness & AboutPage JSON-LD Schemas -->
+    <!-- 6. LocalBusiness & AboutPage JSON-LD Schemas -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",

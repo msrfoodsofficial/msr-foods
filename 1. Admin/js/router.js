@@ -1348,7 +1348,7 @@ function orderMessage(o) {
 }
 
 views.about = () => ({
-  title: `About MSR Foods | Pure Taste. Natural Goodness. — Pakistan's Premium Superfood Brand`,
+  title: `About MSR Natural Foods | Pure Taste. Natural Goodness. — Pakistan's Premium Superfood Brand`,
   html: `
     <!-- 1. Editorial Hero Section -->
     <header class="page-head" style="padding-top:calc(var(--hdr) + 36px);padding-bottom:clamp(44px, 6vw, 76px);text-align:center;background:radial-gradient(ellipse at center top, #1a140a 0%, #000000 80%);border-bottom:1px solid var(--hair)">
@@ -1485,8 +1485,10 @@ views.about = () => ({
     {
       "@context": "https://schema.org",
       "@type": ["Organization", "OnlineStore", "Brand"],
-      "name": "MSR Foods",
-      "description": "MSR Foods is a premier Pakistani national e-commerce food brand founded in 2026 in Kohat, KPK, offering handcrafted honey nut mixes and superfoods delivered nationwide across all cities in Pakistan via Cash on Delivery, with free local delivery in Kohat.",
+      "name": "MSR Natural Foods",
+      "legalName": "MSR Natural Foods",
+      "alternateName": ["MSR", "MSR Foods", "MSR Foods Pakistan"],
+      "description": "MSR Natural Foods is a premier Pakistani national e-commerce food brand founded in 2026 in Kohat, KPK, offering handcrafted honey nut mixes and superfoods delivered nationwide across all cities in Pakistan via Cash on Delivery, with free local delivery in Kohat.",
       "url": "https://msrfoodsofficial.food",
       "telephone": "+923159935600",
       "email": "msrfoods.official@gmail.com",
@@ -2184,32 +2186,264 @@ views.contact = () => {
 };
 
 views.policy = (key) => {
-  const D = window.BRAND_CONFIG.delivery;
-  const C = window.BRAND_CONFIG.contact;
+  const normKey = (key || "shipping").toLowerCase().trim();
+  const D = (window.BRAND_CONFIG && window.BRAND_CONFIG.delivery) || { fee: 200, eta: "3–5 working days" };
+  const C = (window.BRAND_CONFIG && window.BRAND_CONFIG.contact) || { email: "msrfoods.official@gmail.com", phone: "03159935600" };
+  const brandName = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand && window.BRAND_CONFIG.brand.fullName) || "MSR Natural Foods";
+
   const policies = {
     shipping: {
       title: "Shipping & Delivery Policy",
-      body: `<h2>Nationwide Coverage</h2><p>We deliver across all cities, towns, and sectors in Pakistan through reputable couriers.</p><h2>Delivery Timelines</h2><p>Orders typically arrive within <b>${D.eta}</b> of dispatch.</p><h2>Delivery Charges</h2><p>Standard flat shipping fee of <b>${money(D.fee)}</b> per order across Pakistan. <b>100% FREE doorstep delivery on all orders in Kohat!</b></p>`
+      subtitle: "Fast, reliable doorstep delivery across Pakistan",
+      updated: "November 25, 2026",
+      body: `
+        <div style="background:rgba(214,167,54,0.08);border:1px solid rgba(214,167,54,0.28);border-radius:12px;padding:20px 24px;margin-bottom:30px">
+          <p style="margin:0;font-size:16px;color:var(--ink);line-height:1.7">
+            <strong>MSR Natural Foods</strong> ships nationwide across Pakistan via premier courier partners (TCS, Leopard Courier, Trax Logistics, PostEx) with reliable Cash on Delivery (COD) service.
+          </p>
+        </div>
+
+        <h2>1. Nationwide Coverage</h2>
+        <p>We deliver across all major cities, commercial hubs, and remote towns across Pakistan including Karachi, Lahore, Islamabad, Rawalpindi, Peshawar, Quetta, Multan, Faisalabad, Sialkot, Hyderabad, Kohat, and surrounding areas.</p>
+
+        <h2>2. Delivery Timelines</h2>
+        <p>Orders are dispatched within 24 hours of confirmation. Expected transit times are:</p>
+        <ul>
+          <li><strong>Kohat Local Area:</strong> 1–2 business days (Doorstep Hand Delivery).</li>
+          <li><strong>Major Metros (Islamabad, Rawalpindi, Peshawar, Lahore):</strong> 2–3 business days.</li>
+          <li><strong>Karachi, Sindh, Southern Punjab & Balochistan:</strong> 3–5 business days.</li>
+        </ul>
+
+        <h2>3. Delivery Charges</h2>
+        <ul>
+          <li><strong>Kohat City:</strong> <b>100% FREE Doorstep Delivery</b> on all orders, regardless of order value.</li>
+          <li><strong>Nationwide Flat Rate:</strong> Standard flat courier delivery fee of <b>PKR 200</b> per order.</li>
+          <li><strong>Free Shipping Offer:</strong> Orders qualifying for active promotional thresholds receive <b>FREE Shipping</b> nationwide.</li>
+        </ul>
+
+        <h2>4. Live Consignment Tracking</h2>
+        <p>Once your parcel is handed over to the courier, an SMS / WhatsApp message with your tracking ID is issued. You can track your parcel in real-time at <a href="#/track">#/track</a>.</p>
+      `
     },
     returns: {
-      title: "Returns & Refund Policy",
-      body: `<h2>Freshness Guarantee</h2><p>If your jar arrives damaged or unsealed, notify us within 48 hours for an instant replacement.</p><h2>Customer Support</h2><p>Contact us at ${C.email} or call ${C.phone} with your order reference number.</p>`
+      title: "Refund & Return Policy",
+      subtitle: "Our commitment to quality, freshness, and customer satisfaction",
+      updated: "November 25, 2026",
+      body: `
+        <div style="background:rgba(214,167,54,0.08);border:1px solid rgba(214,167,54,0.28);border-radius:12px;padding:20px 24px;margin-bottom:30px">
+          <p style="margin:0;font-size:16px;color:var(--ink);line-height:1.7">
+            At <strong>MSR Natural Foods</strong>, customer satisfaction and product quality are our priorities. We carefully prepare and package our Honey Nut Mix to ensure that customers receive their products in excellent condition.
+          </p>
+          <p style="margin:10px 0 0;font-size:14px;color:var(--mute-light)">Please read our Return & Refund Policy before placing an order.</p>
+        </div>
+
+        <h2>1. Return Eligibility</h2>
+        <p>Customers may request a return or replacement under the following circumstances:</p>
+        <ul>
+          <li>The product received is damaged in transit.</li>
+          <li>The wrong product, size, or quantity was delivered.</li>
+          <li>The product is defective, contaminated, or does not meet acceptable quality standards.</li>
+        </ul>
+        <p><em>For hygiene and food safety reasons, opened or used food products cannot normally be returned unless there is a genuine quality issue.</em></p>
+
+        <h2>2. Reporting Damaged or Incorrect Orders</h2>
+        <p>If you receive a damaged, defective, or incorrect product:</p>
+        <ul>
+          <li><strong>Contact us within 24 hours</strong> of receiving your order.</li>
+          <li>Provide your <strong>Order Number</strong> (e.g. #MSR-XXXXXX).</li>
+          <li>Share clear photographs or short video showing the issue (including jar seal and outer packaging).</li>
+          <li>Our dedicated customer care team will review your complaint and guide you through the next steps.</li>
+        </ul>
+
+        <h2>3. Refund Conditions</h2>
+        <p>Once your complaint or returned product has been reviewed and approved, we may offer:</p>
+        <ul>
+          <li>A <strong>full refund</strong> to your preferred payment account.</li>
+          <li>A <strong>free replacement product</strong> dispatched with express courier.</li>
+          <li>Another suitable resolution mutually agreed upon with the customer.</li>
+        </ul>
+
+        <h2>4. Non-Returnable Products</h2>
+        <p>Due to food safety and hygiene standards, the following products are generally not eligible for return:</p>
+        <ul>
+          <li>Opened or used food products with broken tamper-evident seals (unless a verified manufacturing or freshness defect exists).</li>
+          <li>Products damaged due to improper storage, moisture exposure, or mishandling after delivery.</li>
+          <li>Products returned without a valid reason or supporting evidence.</li>
+        </ul>
+        <p><em>This does not affect your statutory rights regarding defective, unsafe, or incorrectly supplied products under applicable law.</em></p>
+
+        <h2>5. Refund Processing Time</h2>
+        <p>Approved refunds will generally be processed within <strong>5–10 business days</strong>.</p>
+        <p>The actual time required for the refund to appear in your account may depend on your payment provider or banking institution.</p>
+        <p>For <strong>Cash on Delivery (COD)</strong> orders, customers will be asked to provide suitable bank account (IBAN) or digital wallet (JazzCash / Easypaisa) details for processing the electronic refund.</p>
+
+        <h2>6. Return Shipping Charges</h2>
+        <p>If the return or replacement is required because of an error on our part (such as a wrong item delivered or parcel damaged in courier transit), <strong>MSR Natural Foods will bear the reasonable return shipping costs</strong>.</p>
+        <p>For other approved returns, shipping arrangements and charges will be clearly communicated to the customer prior to dispatch.</p>
+
+        <h2>7. Order Cancellation</h2>
+        <p>Customers may request order cancellation at any time <strong>before their order has been dispatched</strong> with our courier partner.</p>
+        <p>Once an order has been dispatched and assigned a tracking consignment number, cancellation may no longer be possible. Please contact our support team as soon as possible via WhatsApp or phone to check shipment status.</p>
+
+        <h2>8. Delivery Information</h2>
+        <p>We offer reliable delivery across Pakistan:</p>
+        <ul>
+          <li><strong>Estimated Delivery Time:</strong> 3–5 Working Days After Dispatch (1–2 days within Kohat).</li>
+          <li><strong>Standard Delivery Charges:</strong> PKR 200 per Order (100% Free for Kohat City).</li>
+        </ul>
+        <p>Delivery times may vary slightly depending on the customer's geographic location and courier operational conditions.</p>
+
+        <h2>9. Contact Us</h2>
+        <p>For return, refund, or replacement requests, please contact our team directly:</p>
+        <div style="background:var(--white);border-left:4px solid var(--gold);border-radius:8px;padding:18px 22px;margin:20px 0;box-shadow:0 4px 14px rgba(0,0,0,0.04)">
+          <p style="margin:0 0 6px"><strong>Business Name:</strong> MSR Natural Foods</p>
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${C.email}">${C.email}</a></p>
+          <p style="margin:0 0 6px"><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/92${String(C.phone).replace(/^0/, '')}">${C.phone}</a> (24/7 Support)</p>
+          <p style="margin:0"><strong>Country:</strong> Pakistan</p>
+        </div>
+        <p><em>We appreciate your trust in MSR Natural Foods and are committed to providing you with wholesome, pure products and dependable customer service.</em></p>
+      `
     },
     privacy: {
       title: "Privacy Policy",
-      body: `<h2>Data Protection</h2><p>Your address, phone number, and contact info are strictly utilized to fulfill your orders. We never sell, rent, or share customer data with third parties.</p>`
+      subtitle: "How we collect, protect, and handle your personal data",
+      updated: "November 25, 2026",
+      body: `
+        <div style="background:rgba(214,167,54,0.08);border:1px solid rgba(214,167,54,0.28);border-radius:12px;padding:20px 24px;margin-bottom:30px">
+          <p style="margin:0;font-size:16px;color:var(--ink);line-height:1.7">
+            At <strong>MSR Natural Foods</strong>, we respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, and protect your information when you visit our website (<a href="https://msrfoodsofficial.food">msrfoodsofficial.food</a>) or purchase our products.
+          </p>
+        </div>
+
+        <h2>1. Information We Collect</h2>
+        <p>When you visit our website, submit a form, or place an order, we may collect the following personal details:</p>
+        <ul>
+          <li><strong>Full Name</strong> (for shipping consignment and order verification)</li>
+          <li><strong>Mobile / WhatsApp Phone Number</strong> (for courier dispatch notifications and order confirmations)</li>
+          <li><strong>Email Address</strong> (optional, for digital invoices and tracking links)</li>
+          <li><strong>Shipping and Billing Address</strong> (including street, city, landmark, and province)</li>
+          <li><strong>Order Details and Purchase History</strong> (product variants, quantities, dates, and order status)</li>
+          <li><strong>Payment-Related Information</strong> (payment method selection, such as Cash on Delivery or verified bank transfer reference)</li>
+        </ul>
+
+        <h2>2. How We Use Your Information</h2>
+        <p>We use your personal information solely for legitimate business operations:</p>
+        <ul>
+          <li>To process, fulfill, and deliver your orders accurately.</li>
+          <li>To contact you regarding order confirmation, shipment progress, or address verification.</li>
+          <li>To provide responsive customer support via phone, email, and WhatsApp.</li>
+          <li>To improve our website functionality, catalog speed, and overall shopping experience.</li>
+          <li>To send promotional updates or launch offers (only where permitted, and you can opt out anytime).</li>
+          <li>To detect, prevent, and protect against fraudulent or unauthorized transactions.</li>
+        </ul>
+
+        <h2>3. Sharing Your Information</h2>
+        <p><strong>MSR Natural Foods does not sell, rent, trade, or monetize your personal information to third parties.</strong></p>
+        <p>We share strictly necessary information only with trusted operational service providers who assist us in fulfilling your orders:</p>
+        <ul>
+          <li><strong>Courier & Delivery Partners:</strong> (TCS, Leopard Courier, Trax Logistics, PostEx, local riders) to complete physical doorstep delivery.</li>
+          <li><strong>Cloud & Technical Infrastructure Providers:</strong> (Cloudflare Pages, D1 secure database, and email delivery services) to safely host and run our web application.</li>
+        </ul>
+        <p>All service providers are required to treat your data confidentially and are prohibited from using it for any other purpose.</p>
+
+        <h2>4. Data Security</h2>
+        <p>We implement robust technical and administrative security measures to protect your personal information against unauthorized access, loss, misuse, or disclosure. All web traffic between your browser and our store is encrypted via modern Transport Layer Security (TLS / HTTPS).</p>
+        <p><em>While we maintain rigorous security standards, no electronic storage or transmission over the internet can be guaranteed 100% immune from security risks.</em></p>
+
+        <h2>5. Cookies & Local Storage</h2>
+        <p>Our website utilizes cookies and lightweight browser storage (LocalStorage / SessionStorage) to:</p>
+        <ul>
+          <li>Maintain your shopping cart items as you navigate between pages.</li>
+          <li>Remember your city selection for accurate shipping fee calculation.</li>
+          <li>Understand general website performance and aggregate visitor traffic.</li>
+        </ul>
+        <p>You can manage or disable cookies through your web browser preferences at any time.</p>
+
+        <h2>6. Your Privacy Rights</h2>
+        <p>You have the right to request access to, correction of, or deletion of your personal contact information stored in our system, subject to applicable legal, tax, and business recordkeeping requirements. To exercise these rights, simply email us or reach out via WhatsApp.</p>
+
+        <h2>7. Third-Party Services</h2>
+        <p>Our web platform operates on secure cloud infrastructure and integrates with third-party courier APIs and analytics tools. Their privacy practices are governed by their respective privacy policies.</p>
+
+        <h2>8. Changes to This Policy</h2>
+        <p><strong>MSR Natural Foods</strong> reserves the right to update this Privacy Policy whenever necessary to reflect operational, legal, or regulatory updates. Any modifications will be posted immediately on this page with an updated revision date.</p>
+
+        <h2>9. Contact Us</h2>
+        <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please reach out to us:</p>
+        <div style="background:var(--white);border-left:4px solid var(--gold);border-radius:8px;padding:18px 22px;margin:20px 0;box-shadow:0 4px 14px rgba(0,0,0,0.04)">
+          <p style="margin:0 0 6px"><strong>Business Name:</strong> MSR Natural Foods</p>
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${C.email}">${C.email}</a></p>
+          <p style="margin:0 0 6px"><strong>Phone / WhatsApp:</strong> <a href="https://wa.me/92${String(C.phone).replace(/^0/, '')}">${C.phone}</a> (24/7 Support)</p>
+          <p style="margin:0"><strong>Country:</strong> Pakistan</p>
+        </div>
+        <p><em>Thank you for trusting MSR Natural Foods with your wholesome nutrition needs.</em></p>
+      `
     },
     terms: {
       title: "Terms & Conditions",
-      body: `<h2>Acceptance of Terms</h2><p>By purchasing from ${window.BRAND_CONFIG.brand.name}, you agree to our standard customer delivery and payment terms.</p>`
+      subtitle: "Official terms of service and order fulfillment",
+      updated: "November 25, 2026",
+      body: `
+        <div style="background:rgba(214,167,54,0.08);border:1px solid rgba(214,167,54,0.28);border-radius:12px;padding:20px 24px;margin-bottom:30px">
+          <p style="margin:0;font-size:16px;color:var(--ink);line-height:1.7">
+            Welcome to <strong>MSR Natural Foods</strong> (<a href="https://msrfoodsofficial.food">msrfoodsofficial.food</a>). By accessing our website, browsing our product catalog, or placing an order, you agree to comply with and be bound by the following Terms & Conditions.
+          </p>
+        </div>
+
+        <h2>1. Ordering & Contract Formation</h2>
+        <p>When you place an order on our store, you will receive an immediate confirmation with an Order ID. All orders are subject to acceptance and verification of customer contact details and delivery address.</p>
+
+        <h2>2. Pricing & Currency</h2>
+        <p>All prices listed on our website are in <strong>Pakistani Rupees (PKR)</strong>. Prices include all applicable product charges. Shipping is flat PKR 200 nationwide (and 100% Free in Kohat).</p>
+
+        <h2>3. Payment Terms</h2>
+        <p>Our primary payment method is <strong>Cash on Delivery (COD)</strong> nationwide. Customers agree to pay the delivery rider the exact invoice amount upon parcel handover. Verified advance payments (Bank Transfer / JazzCash / Easypaisa) are also accepted upon request.</p>
+
+        <h2>4. Product Quality & Hygiene Seal</h2>
+        <p>Every jar of MSR Honey Nut Mix is sealed with commercial double-protection (airtight induction barrier + outer tamper band). If a jar arrives with broken outer security seal, please contact our support team immediately.</p>
+
+        <h2>5. Intellectual Property</h2>
+        <p>All brand names, product photographs, recipes, graphics, and textual content on this website are the property of <strong>MSR Natural Foods</strong> and protected under copyright and trademark laws.</p>
+
+        <h2>6. Contact & Governing Law</h2>
+        <p>These terms are governed by the laws of Pakistan. For inquiries, contact <a href="mailto:${C.email}">${C.email}</a> or call ${C.phone}.</p>
+      `
     }
   };
-  const p = policies[key] || policies.shipping;
+
+  // Flexible key resolution
+  let p = policies.shipping;
+  if (normKey === "returns" || normKey === "return" || normKey === "refund" || normKey === "refunds") {
+    p = policies.returns;
+  } else if (normKey === "privacy") {
+    p = policies.privacy;
+  } else if (normKey === "terms" || normKey === "conditions") {
+    p = policies.terms;
+  }
+
   return {
-    title: `${p.title} | ${window.BRAND_CONFIG.brand.name}`,
+    title: `${p.title} | ${brandName}`,
     html: `
-      <header class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / <span>${p.title}</span></nav><h1>${p.title}</h1></div></header>
-      <section class="page light"><div class="wrap prose">${p.body}</div></section>
+      <header class="page-head" style="padding-top:calc(var(--hdr) + 36px);padding-bottom:clamp(36px, 5vw, 64px);text-align:center;background:radial-gradient(ellipse at center top, #1a140a 0%, #000000 80%);border-bottom:1px solid var(--hair)">
+        <div class="wrap" style="max-width:880px;margin:0 auto">
+          <nav class="crumbs" aria-label="Breadcrumb" style="justify-content:center;margin-bottom:16px">
+            <a href="#/">Home</a> / <span style="color:var(--gold-hi)">${p.title}</span>
+          </nav>
+          <span class="pill" style="margin-bottom:12px;font-size:12px;letter-spacing:0.06em">Last Updated: ${p.updated}</span>
+          <h1 style="font:600 clamp(2.2rem, 4.5vw, 3.4rem) var(--serif);color:var(--cream);line-height:1.2;margin:12px 0 14px">
+            ${p.title}
+          </h1>
+          <p style="font-size:clamp(15px, 1.6vw, 17.5px);line-height:1.7;color:var(--mute-dark);max-width:680px;margin:0 auto">
+            ${p.subtitle}
+          </p>
+        </div>
+      </header>
+
+      <section class="page light" style="padding:clamp(36px, 6vw, 70px) 0;background:#fffdfa">
+        <div class="wrap prose" style="max-width:860px;margin:0 auto">
+          ${p.body}
+        </div>
+      </section>
     `
   };
 };

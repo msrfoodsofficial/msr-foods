@@ -14,7 +14,7 @@ const BRAND_CONFIG = {
   // Brand Identity
   brand: {
     name: "MSR",
-    fullName: "MSR Foods",
+    fullName: "MSR Natural Foods",
     tagline: "Pure Taste. Natural Goodness.",
     slogan: "Quality Built For You",
     description: "A premium blend of honey, almonds, walnuts, cashews, pistachios, peanuts, pumpkin seeds, sunflower seeds and sesame seeds. Pakistan-wide delivery.",
@@ -27,8 +27,8 @@ const BRAND_CONFIG = {
   logo: {
     type: "image", // "image" or "text"
     src: "assets/images/logo.webp?v=33",
-    alt: "MSR Foods — Quality Built For You",
-    textFallback: "MSR FOODS",
+    alt: "MSR Natural Foods — Quality Built For You",
+    textFallback: "MSR NATURAL FOODS",
     width: 116,
     height: 64
   },

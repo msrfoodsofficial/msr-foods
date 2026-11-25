@@ -3,9 +3,9 @@
     "@context": "https://schema.org",
     "@type": ["Organization", "OnlineStore", "Brand"],
     "@id": "https://msrfoodsofficial.food/#organization",
-    "name": "MSR Foods",
-    "legalName": "MSR Foods",
-    "alternateName": ["MSR", "MSR Foods Official", "MSR Foods Pakistan"],
+    "name": "MSR Natural Foods",
+    "legalName": "MSR Natural Foods",
+    "alternateName": ["MSR", "MSR Natural Foods", "MSR Foods", "MSR Foods Pakistan"],
     "url": "https://msrfoodsofficial.food",
     "logo": {
       "@type": "ImageObject",

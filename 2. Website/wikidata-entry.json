@@ -3,11 +3,11 @@
   "entity_id": "Q141989418",
   "wikidata_url": "https://www.wikidata.org/wiki/Q141989418",
   "entity": {
-    "label_en": "MSR Foods",
+    "label_en": "MSR Natural Foods",
     "label_ur": "ایم ایس آر فوڈز",
-    "description_en": "Pakistani premium natural superfood and wellness brand founded in 2026, producing honey nut mixes, dry fruits, desi ghee, pure honey, and traditional nutrition products",
+    "description_en": "Pakistani premium natural superfood and wellness brand founded in 2026 under the brand MSR Natural Foods, producing honey nut mixes, dry fruits, desi ghee, pure honey, and traditional nutrition products",
     "description_ur": "پاکستانی پریمیم قدرتی سپرفوڈ برانڈ",
-    "aliases": ["MSR", "MSR Foods Official", "MSR Foods Pakistan", "MSR Honey Nut Mix"]
+    "aliases": ["MSR", "MSR Natural Foods", "MSR Foods", "MSR Foods Pakistan", "MSR Honey Nut Mix"]
   },
   "properties": {
     "P31": { "label": "instance of", "value": "Q4830453", "value_label": "business" },

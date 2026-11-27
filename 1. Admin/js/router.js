@@ -80,7 +80,7 @@ function renderCouponSummaryWidget(t, darkTheme = false) {
 }
 
 function secHero() {
-  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR", fullName: "MSR Natural Foods", description: "" };
+  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR Natural Foods", fullName: "MSR Natural Foods", description: "" };
   const H = (window.BRAND_CONFIG && window.BRAND_CONFIG.hero) || {};
   const heroImg = H.image || "assets/images/products/front.webp";
   const P = (window.PRODUCTS && window.PRODUCTS[0]) || { slug: "honey-nut-mix-500g" };
@@ -133,7 +133,7 @@ function secTrustStrip() {
 }
 
 function secWelcome() {
-  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR", fullName: "MSR Natural Foods" };
+  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR Natural Foods", fullName: "MSR Natural Foods" };
   const H = (window.BRAND_CONFIG && window.BRAND_CONFIG.hero) || {};
   const welcomeImg = H.showcaseImage || "assets/images/products/pair.webp";
   return `
@@ -362,7 +362,7 @@ function secShowcase() {
 }
 
 function secAbout(full = false) {
-  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR", fullName: "MSR Natural Foods" };
+  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR Natural Foods", fullName: "MSR Natural Foods" };
   const C = (window.BRAND_CONFIG && window.BRAND_CONFIG.contact) || { address: ["Kohat, Pakistan"] };
   const L = (window.BRAND_CONFIG && window.BRAND_CONFIG.logo) || { src: "assets/images/logo.webp" };
   const addr = (C.address && Array.isArray(C.address) && C.address.length > 0) ? (C.address[C.address.length - 1] || C.address[0]) : "Pakistan";

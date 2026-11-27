@@ -216,7 +216,7 @@ function runSearch(q) {
     })),
     { t: "Shop Products", d: "Explore full store collection", u: "#/shop", k: "shop buy items catalog" },
     { t: "Health & Nutrition Blog", d: "Superfoods, gym protein, PCOS & wellness guides", u: "#/blog", k: "blog articles guides health nutrition fitness" },
-    { t: "About MSR Foods", d: "Our story, quality standards & founding values", u: "#/about", k: "about story origin values brand kpk kohat" },
+    { t: "About MSR Natural Foods", d: "Our story, quality standards & founding values", u: "#/about", k: "about story origin values brand kpk kohat" },
     { t: "Contact & Support", d: "WhatsApp, phone and email", u: "#/contact", k: "contact help support phone whatsapp" },
     { t: "Shipping & Delivery", d: "Flat rate nationwide delivery", u: "#/policy/shipping", k: "shipping delivery charges fee couriers" }
   ];

@@ -2,7 +2,7 @@
  * =======================================================================
  * CLOUDFLARE PAGES FUNCTION — /api/orders
  * =======================================================================
- * Serverless API for MSR Foods order placement & admin synchronization.
+ * Serverless API for MSR Natural Foods order placement & admin synchronization.
  * Backed by Cloudflare D1 SQL database.
  * =======================================================================
  */
@@ -702,7 +702,7 @@ async function sendOrderEmails(order, env) {
   }
 
   const targetAdminEmail = (env && env.ADMIN_EMAIL) || "msrfoods.official@gmail.com";
-  const fromEmail = (env && env.EMAIL_FROM) || "MSR Foods <orders@msrfoodsofficial.food>";
+  const fromEmail = (env && env.EMAIL_FROM) || "MSR Natural Foods <orders@msrfoodsofficial.food>";
 
   const cust = order.customer || {};
   const custName = cust.name || order.name || "Customer";
@@ -813,7 +813,7 @@ async function sendOrderEmails(order, env) {
         </div>
         
         <div style="background: #f9fafb; padding: 16px; text-align: center; font-size: 12px; color: #9ca3af; border-top: 1px solid #e5e7eb;">
-          MSR Foods Order Alert System · Pakistan
+          MSR Natural Foods Order Alert System · Pakistan
         </div>
       </div>
     `;
@@ -933,7 +933,7 @@ async function sendOrderEmails(order, env) {
 
             <!-- Footer -->
             <div style="background: #14100a; padding: 20px; text-align: center; color: #9c8e76; font-size: 12px; line-height: 1.6;">
-              <p style="margin: 0 0 4px; color: #e5ded2; font-weight: 600;">MSR Foods · Kohat, Pakistan</p>
+              <p style="margin: 0 0 4px; color: #e5ded2; font-weight: 600;">MSR Natural Foods · Kohat, Pakistan</p>
               <p style="margin: 0;">100% Pure Natural Honey & Premium Dry Fruits Blend.</p>
             </div>
           </div>
@@ -947,7 +947,7 @@ async function sendOrderEmails(order, env) {
           from: fromEmail,
           to: [custEmail],
           reply_to: targetAdminEmail,
-          subject: `🎉 Order Confirmed! Reference #${order.id} - MSR Foods`,
+          subject: `🎉 Order Confirmed! Reference #${order.id} - MSR Natural Foods`,
           html: customerEmailHtml
         })
       });
@@ -997,7 +997,7 @@ async function sendOrderStatusUpdateEmail(order, env) {
   }
 
   const targetAdminEmail = (env && env.ADMIN_EMAIL) || "msrfoods.official@gmail.com";
-  const fromEmail = (env && env.EMAIL_FROM) || "MSR Foods <orders@msrfoodsofficial.food>";
+  const fromEmail = (env && env.EMAIL_FROM) || "MSR Natural Foods <orders@msrfoodsofficial.food>";
 
   const cust = order.customer || {};
   const custName = cust.name || order.name || "Valued Customer";
@@ -1029,36 +1029,36 @@ async function sendOrderStatusUpdateEmail(order, env) {
   let statusBadgeText = "#14100a";
   let statusHeadline = `Order #${order.id} Status Updated`;
   let statusMessage = `Your order #${order.id} status has been updated to <strong>${status}</strong>.`;
-  let subject = `Order #${order.id} Status: ${status} — MSR Foods`;
+  let subject = `Order #${order.id} Status: ${status} — MSR Natural Foods`;
 
   if (statusLower === "approved") {
     statusBadgeBg = "#059669";
     statusBadgeText = "#ffffff";
-    subject = `✓ Order #${order.id} Approved & Confirmed — MSR Foods`;
+    subject = `✓ Order #${order.id} Approved & Confirmed — MSR Natural Foods`;
     statusHeadline = `Your Order Has Been Approved & Confirmed!`;
     statusMessage = `Hello ${firstName}, your order #${order.id} has been verified and confirmed by our fulfillment team. Our kitchen team is now preparing and packing your fresh artisanal honey and dry fruits.`;
   } else if (statusLower === "processing") {
     statusBadgeBg = "#d97706";
     statusBadgeText = "#ffffff";
-    subject = `⚙️ Order #${order.id} Packed & Sealed — MSR Foods`;
+    subject = `⚙️ Order #${order.id} Packed & Sealed — MSR Natural Foods`;
     statusHeadline = `Your Order is Packed & Quality Sealed`;
     statusMessage = `Hello ${firstName}, your order #${order.id} has been freshly packed with double tamper-evident seal protection and is awaiting courier handover.`;
   } else if (statusLower === "dispatched") {
     statusBadgeBg = "#2563eb";
     statusBadgeText = "#ffffff";
-    subject = `🚚 Order #${order.id} Dispatched${tracking.courier ? ' with ' + tracking.courier : ''} — MSR Foods`;
+    subject = `🚚 Order #${order.id} Dispatched${tracking.courier ? ' with ' + tracking.courier : ''} — MSR Natural Foods`;
     statusHeadline = `Your Package Has Been Dispatched!`;
     statusMessage = `Exciting news, ${firstName}! Your order #${order.id} has been handed over to ${tracking.courier ? '<strong>' + tracking.courier + '</strong>' : 'our courier partner'} and is now on its way to your doorstep.`;
   } else if (statusLower === "delivered") {
     statusBadgeBg = "#10b981";
     statusBadgeText = "#ffffff";
-    subject = `🎉 Order #${order.id} Delivered Successfully — MSR Foods`;
+    subject = `🎉 Order #${order.id} Delivered Successfully — MSR Natural Foods`;
     statusHeadline = `Your Package Has Been Delivered!`;
     statusMessage = `Hello ${firstName}, your order #${order.id} has been marked as delivered. We hope you and your family enjoy the rich, wholesome taste of 100% pure MSR mountain honey & roasted nuts!`;
   } else if (statusLower === "cancelled") {
     statusBadgeBg = "#dc2626";
     statusBadgeText = "#ffffff";
-    subject = `⚠️ Notice Regarding Order #${order.id} (Cancelled) — MSR Foods`;
+    subject = `⚠️ Notice Regarding Order #${order.id} (Cancelled) — MSR Natural Foods`;
     statusHeadline = `Order #${order.id} Has Been Cancelled`;
     statusMessage = `Hello ${firstName}, we are writing to notify you that your order #${order.id} has been cancelled.`;
   }
@@ -1174,7 +1174,7 @@ async function sendOrderStatusUpdateEmail(order, env) {
 
         <!-- Footer -->
         <div style="background: #14100a; padding: 20px; text-align: center; color: #9c8e76; font-size: 12px; line-height: 1.6;">
-          <p style="margin: 0 0 4px; color: #e5ded2; font-weight: 600;">MSR Foods · Kohat, Pakistan</p>
+          <p style="margin: 0 0 4px; color: #e5ded2; font-weight: 600;">MSR Natural Foods · Kohat, Pakistan</p>
           <p style="margin: 0;">100% Pure Natural Mountain Honey & Artisanal Dry Fruits.</p>
         </div>
       </div>

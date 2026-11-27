@@ -80,7 +80,7 @@ function renderCouponSummaryWidget(t, darkTheme = false) {
 }
 
 function secHero() {
-  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR", fullName: "MSR Foods", description: "" };
+  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR", fullName: "MSR Natural Foods", description: "" };
   const H = (window.BRAND_CONFIG && window.BRAND_CONFIG.hero) || {};
   const heroImg = H.image || "assets/images/products/front.webp";
   const P = (window.PRODUCTS && window.PRODUCTS[0]) || { slug: "honey-nut-mix-500g" };
@@ -133,7 +133,7 @@ function secTrustStrip() {
 }
 
 function secWelcome() {
-  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR", fullName: "MSR Foods" };
+  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR", fullName: "MSR Natural Foods" };
   const H = (window.BRAND_CONFIG && window.BRAND_CONFIG.hero) || {};
   const welcomeImg = H.showcaseImage || "assets/images/products/pair.webp";
   return `
@@ -141,9 +141,9 @@ function secWelcome() {
       <div class="wrap welcome">
         <div class="reveal">
           <span class="pill">Artisanal Excellence</span>
-          <h2 class="h2" style="margin-top:14px">Welcome to ${B.fullName || B.name}</h2>
+          <h2 class="h2" style="margin-top:14px">Welcome to ${B.fullName || B.name || "MSR Natural Foods"}</h2>
           <div class="rule"></div>
-          <p class="lead">${B.name} was born out of a commitment to honest, pure food. We combine 100% natural, unadulterated honey with carefully sourced, crunchy dry fruits so that every spoon provides authentic nourishment.</p>
+          <p class="lead">${B.fullName || B.name || "MSR Natural Foods"} was born out of a commitment to honest, pure food. We combine 100% natural, unadulterated honey with carefully sourced, crunchy dry fruits so that every spoon provides authentic nourishment.</p>
           <p class="lead" style="margin-top:14px">Whether energizing your mornings, fueling your workouts, or enjoying a mindful late-afternoon snack, our blend delivers complete satisfaction without compromise.</p>
           <div class="sign">Handcrafted for quality & purity</div>
           <div><a class="link" href="#/about">Our Brand Story ${ICON.arrow}</a></div>
@@ -362,7 +362,7 @@ function secShowcase() {
 }
 
 function secAbout(full = false) {
-  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR", fullName: "MSR Foods" };
+  const B = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR", fullName: "MSR Natural Foods" };
   const C = (window.BRAND_CONFIG && window.BRAND_CONFIG.contact) || { address: ["Kohat, Pakistan"] };
   const L = (window.BRAND_CONFIG && window.BRAND_CONFIG.logo) || { src: "assets/images/logo.webp" };
   const addr = (C.address && Array.isArray(C.address) && C.address.length > 0) ? (C.address[C.address.length - 1] || C.address[0]) : "Pakistan";
@@ -441,14 +441,14 @@ function secCTA() {
 // ==========================================
 
 views.home = () => ({
-  title: `${(window.BRAND_CONFIG && window.BRAND_CONFIG.brand && window.BRAND_CONFIG.brand.fullName) || "MSR Foods"} | ${(window.BRAND_CONFIG && window.BRAND_CONFIG.brand && window.BRAND_CONFIG.brand.tagline) || "Pure Taste. Natural Goodness."}`,
+  title: `${(window.BRAND_CONFIG && window.BRAND_CONFIG.brand && window.BRAND_CONFIG.brand.fullName) || "MSR Natural Foods"} | ${(window.BRAND_CONFIG && window.BRAND_CONFIG.brand && window.BRAND_CONFIG.brand.tagline) || "Pure Taste. Natural Goodness."}`,
   html: secHero() + secTrustStrip() + secWelcome() + secFeatured() + secWhy() + secIngredients() + secMoments() + secShowcase() + secAbout() + secReviews() + secCTA()
 });
 
 views.shop = () => {
   const prods = (typeof getProducts === "function") ? getProducts() : (window.PRODUCTS || []);
   return {
-    title: `Shop | ${(window.BRAND_CONFIG && window.BRAND_CONFIG.brand && window.BRAND_CONFIG.brand.name) || "MSR Foods"}`,
+    title: `Shop | ${(window.BRAND_CONFIG && window.BRAND_CONFIG.brand && window.BRAND_CONFIG.brand.name) || "MSR Natural Foods"}`,
     html: `
       <header class="page-head">
         <div class="wrap">
@@ -1375,7 +1375,7 @@ views.about = () => ({
 
         <div class="reveal" style="font-size:17.5px;line-height:1.85;color:var(--mute-light);display:grid;gap:22px">
           <p style="font-size:1.25rem;line-height:1.75;color:var(--ink);font-weight:500">
-            Founded in 2026 in the historic city of Kohat, Khyber Pakhtunkhwa, <strong>MSR Foods</strong> was established with a clear, singular conviction: to replace hyper-processed snacks, refined sugars, artificial essences, and chemical additives with genuine, untampered nourishment crafted straight from nature.
+            Founded in 2026 in the historic city of Kohat, Khyber Pakhtunkhwa, <strong>MSR Natural Foods</strong> was established with a clear, singular conviction: to replace hyper-processed snacks, refined sugars, artificial essences, and chemical additives with genuine, untampered nourishment crafted straight from nature.
           </p>
           <p>
             Walk down modern grocery aisles in Pakistan, and you will see the same troubling reality: supermarket shelves flooded with industrial snacks, cheap hydrogenated palm oils, synthetic flavorings, and heated commercial honeys diluted with corn syrup. Real food has been replaced by shelf-stable chemistry.
@@ -1416,7 +1416,7 @@ views.about = () => ({
           <div class="card-w reveal" style="--d:0s">
             <div class="ico-ring">${ICON.leaf}</div>
             <h3 style="color:var(--ink)">100% Pure & Real</h3>
-            <p style="color:var(--mute-light)">We believe true wellness requires no disguise. Every MSR Foods product is 100% natural, free from chemical preservatives, artificial sweeteners, bleaching agents, or synthetic additives.</p>
+            <p style="color:var(--mute-light)">We believe true wellness requires no disguise. Every MSR Natural Foods product is 100% natural, free from chemical preservatives, artificial sweeteners, bleaching agents, or synthetic additives.</p>
           </div>
           <div class="card-w reveal" style="--d:0.1s">
             <div class="ico-ring">${ICON.sun}</div>
@@ -1444,7 +1444,7 @@ views.about = () => ({
           <span class="pill">Product Philosophy</span>
           <h2 class="h2" style="margin-top:14px;color:var(--ink)">A House of Natural Wellness</h2>
           <div class="rule"></div>
-          <p class="lead" style="color:var(--mute-light)">MSR Foods is building a diversified collection of pure superfoods for every Pakistani household.</p>
+          <p class="lead" style="color:var(--mute-light)">MSR Natural Foods is building a diversified collection of pure superfoods for every Pakistani household.</p>
         </div>
         <div class="grid3">
           <div class="card-w reveal" style="--d:0s">
@@ -1472,9 +1472,9 @@ views.about = () => ({
         <div class="reveal">
           <div style="font:italic 700 4.2rem/1 var(--serif);color:var(--gold);margin-bottom:16px">“</div>
           <blockquote style="font:italic 400 clamp(1.4rem, 2.5vw, 2.1rem)/1.6 var(--serif);color:var(--cream);margin:0 0 24px;border:none;padding:0;background:transparent">
-            We didn’t start MSR Foods to make just another product on a supermarket shelf. We started it to prove that Pakistan can produce world-class natural superfoods — pure, untampered, and deeply nourishing. When you open any MSR Foods product, you are tasting honest nature, crafted with pride.
+            We didn’t start MSR Natural Foods to make just another product on a supermarket shelf. We started it to prove that Pakistan can produce world-class natural superfoods — pure, untampered, and deeply nourishing. When you open any MSR Natural Foods product, you are tasting honest nature, crafted with pride.
           </blockquote>
-          <div style="font-weight:600;font-size:16.5px;color:var(--gold-hi)">MSR Foods Leadership & Crafting Team</div>
+          <div style="font-weight:600;font-size:16.5px;color:var(--gold-hi)">MSR Natural Foods Leadership & Crafting Team</div>
           <div style="font-size:14px;color:var(--mute-dark);margin-top:6px">Kohat, Khyber Pakhtunkhwa, Pakistan · Established 2026</div>
         </div>
       </div>
@@ -1487,7 +1487,7 @@ views.about = () => ({
       "@type": ["Organization", "OnlineStore", "Brand"],
       "name": "MSR Natural Foods",
       "legalName": "MSR Natural Foods",
-      "alternateName": ["MSR", "MSR Foods", "MSR Foods Pakistan"],
+      "alternateName": ["MSR", "MSR Natural Foods", "MSR Natural Foods Pakistan"],
       "description": "MSR Natural Foods is a premier Pakistani national e-commerce food brand founded in 2026 in Kohat, KPK, offering handcrafted honey nut mixes and superfoods delivered nationwide across all cities in Pakistan via Cash on Delivery, with free local delivery in Kohat.",
       "url": "https://msrfoodsofficial.food",
       "telephone": "+923159935600",
@@ -1533,12 +1533,12 @@ views.about = () => ({
     {
       "@context": "https://schema.org",
       "@type": "AboutPage",
-      "name": "About MSR Foods — Our Story & Heritage",
+      "name": "About MSR Natural Foods — Our Story & Heritage",
       "url": "https://msrfoodsofficial.food/#/about",
-      "description": "Discover the story of MSR Foods, our founding vision in Kohat, our sacred sourcing standards, and our commitment to pure natural superfoods across Pakistan.",
+      "description": "Discover the story of MSR Natural Foods, our founding vision in Kohat, our sacred sourcing standards, and our commitment to pure natural superfoods across Pakistan.",
       "mainEntity": {
         "@type": "Organization",
-        "name": "MSR Foods",
+        "name": "MSR Natural Foods",
         "url": "https://msrfoodsofficial.food"
       }
     }
@@ -1639,7 +1639,7 @@ const BLOG_POSTS = [
         <li><strong>Chai Sugar Replacement:</strong> Swap refined table sugar in your evening routine for a spoonful of raw honey and seeds to satisfy sweet cravings cleanly.</li>
       </ul>
 
-      <p>Overcoming PCOS is a journey of patient, consistent self-care. By nourishing your body with authentic whole foods like <a href="#/shop">MSR Foods natural superfood blends</a>, you take control of your hormonal well-being naturally and sustainably.</p>
+      <p>Overcoming PCOS is a journey of patient, consistent self-care. By nourishing your body with authentic whole foods like <a href="#/shop">MSR Natural Foods natural superfood blends</a>, you take control of your hormonal well-being naturally and sustainably.</p>
     `
   },
   {
@@ -1676,7 +1676,7 @@ const BLOG_POSTS = [
       <p>Many Pakistani women suffer debilitating nausea and acidity during the first and third trimesters. Unlike refined table sugar or artificial bakery items that trigger sharp insulin spikes and acid flare-ups, cold-extracted mountain honey contains natural enzymes, mild antiseptic flavonoids, and soothing properties that coat the esophagus and gently settle turbulent stomach acids.</p>
 
       <h2>Safety and Quality: Why Purity Matters in Pregnancy</h2>
-      <p>Expectant mothers must avoid contaminated or raw unhygienic foods. MSR Foods adheres to uncompromising hygiene standards: all dry fruits and seeds are thoroughly cleaned and golden dry-roasted under controlled temperatures to eliminate surface microbes, then preserved in pure raw mountain honey within hermetically sealed food-grade jars. There are zero chemical additives, zero artificial colors, and zero high-fructose corn syrups.</p>
+      <p>Expectant mothers must avoid contaminated or raw unhygienic foods. MSR Natural Foods adheres to uncompromising hygiene standards: all dry fruits and seeds are thoroughly cleaned and golden dry-roasted under controlled temperatures to eliminate surface microbes, then preserved in pure raw mountain honey within hermetically sealed food-grade jars. There are zero chemical additives, zero artificial colors, and zero high-fructose corn syrups.</p>
 
       <h2>How Expectant Mothers Can Enjoy Honey Nut Mix</h2>
       <ul>
@@ -1778,7 +1778,7 @@ const BLOG_POSTS = [
       <h3>2. Post-Run Golden Window (Within 30 Minutes)</h3>
       <p>Immediately after finishing your long run or tempo workout, take 2 generous tablespoons paired with water or milk. Honey swiftly sparks an insulin response that drives amino acids and glycogen straight into depleted leg muscles, drastically cutting recovery time before your next session.</p>
 
-      <p>Step up your personal records with clean, wholesome sports nutrition. Fuel your next long run with <a href="#/shop">MSR Foods Honey Nut Mix</a>.</p>
+      <p>Step up your personal records with clean, wholesome sports nutrition. Fuel your next long run with <a href="#/shop">MSR Natural Foods Honey Nut Mix</a>.</p>
     `
   },
   {
@@ -1828,7 +1828,7 @@ const BLOG_POSTS = [
         <li><strong>Summit Reward:</strong> Celebrate reaching the peak with a generous serving to kickstart muscle recovery before tackling the descent.</li>
       </ol>
 
-      <p>Respect the mountains, pack light, and fuel your next great outdoor adventure with pure Pakistani superfood nutrition from <a href="#/shop">MSR Foods</a>.</p>
+      <p>Respect the mountains, pack light, and fuel your next great outdoor adventure with pure Pakistani superfood nutrition from <a href="#/shop">MSR Natural Foods</a>.</p>
     `
   },
   {
@@ -1931,7 +1931,7 @@ const BLOG_POSTS = [
         <li><strong>Exam Day Pocket Snack:</strong> Keep a small portion handy for mid-exam breaks to keep mental fatigue at bay without needing carbonated energy drinks.</li>
       </ul>
 
-      <p>Fuel your mind with clean, authentic superfoods crafted right here in Pakistan. Invest in your focus, conquer exam stress, and discover the difference natural nutrition makes with <a href="#/shop">MSR Foods</a>.</p>
+      <p>Fuel your mind with clean, authentic superfoods crafted right here in Pakistan. Invest in your focus, conquer exam stress, and discover the difference natural nutrition makes with <a href="#/shop">MSR Natural Foods</a>.</p>
     `
   },
   {
@@ -1971,9 +1971,9 @@ const BLOG_POSTS = [
       <p>Because nuts are packed with protein and dietary fiber, they stimulate the release of satiety hormones like cholecystokinin (CCK) and peptide YY. Just one or two spoonfuls of honey-soaked dry fruits satisfy sweet cravings while keeping you full for hours, preventing mindless overeating.</p>
 
       <h2>The Gold Standard: MSR Honey Nut Mix</h2>
-      <p>At <a href="#/about">MSR Foods</a>, we handcraft Pakistan's finest honey nut blend, bringing together raw mountain honey, California almonds, Kashmiri walnuts, cashews, Iranian pistachios, peanuts, and trio-seeds (pumpkin, sunflower, sesame) under strict hygienic standards.</p>
+      <p>At <a href="#/about">MSR Natural Foods</a>, we handcraft Pakistan's finest honey nut blend, bringing together raw mountain honey, California almonds, Kashmiri walnuts, cashews, Iranian pistachios, peanuts, and trio-seeds (pumpkin, sunflower, sesame) under strict hygienic standards.</p>
 
-      <p>Every jar is double-sealed for freshness and delivered directly to your doorstep anywhere in Pakistan with Cash on Delivery. Discover our convenient 250g, 500g, and 1kg family sizes today at the <a href="#/shop">MSR Foods Online Store</a>.</p>
+      <p>Every jar is double-sealed for freshness and delivered directly to your doorstep anywhere in Pakistan with Cash on Delivery. Discover our convenient 250g, 500g, and 1kg family sizes today at the <a href="#/shop">MSR Natural Foods Online Store</a>.</p>
     `
   }
 ];
@@ -1983,7 +1983,7 @@ if (typeof window !== "undefined") {
 }
 
 views.blog = () => ({
-  title: `Health & Nutrition Blog | MSR Foods Pakistan`,
+  title: `Health & Nutrition Blog | MSR Natural Foods Pakistan`,
   html: `
     <header class="page-head">
       <div class="wrap">
@@ -2023,7 +2023,7 @@ views.blogPost = (slug) => {
   const post = BLOG_POSTS.find(p => p.slug === slug);
   if (!post) return views.blog();
   return {
-    title: `${post.title} | MSR Foods`,
+    title: `${post.title} | MSR Natural Foods`,
     html: `
       <header class="page-head">
         <div class="wrap">
@@ -2043,8 +2043,8 @@ views.blogPost = (slug) => {
             "@type": "Article",
             "headline": "${post.title}",
             "datePublished": "${post.dateISO}",
-            "author": {"@type":"Organization","name":"MSR Foods"},
-            "publisher": {"@type":"Organization","name":"MSR Foods","url":"https://msrfoodsofficial.food"},
+            "author": {"@type":"Organization","name":"MSR Natural Foods"},
+            "publisher": {"@type":"Organization","name":"MSR Natural Foods","url":"https://msrfoodsofficial.food"},
             "url": "https://msrfoodsofficial.food/#/blog/${post.slug}",
             "description": "${post.excerpt}"
           }
@@ -2075,7 +2075,7 @@ views.contact = () => {
         <div class="wrap" style="max-width:880px;margin:0 auto">
           <nav class="crumbs" aria-label="Breadcrumb" style="justify-content:center;margin-bottom:14px"><a href="#/">Home</a> / <span>Contact</span></nav>
           <span class="pill" style="margin-bottom:12px">Support & Inquiries</span>
-          <h1 style="font:600 clamp(2.2rem, 4.5vw, 3.4rem) var(--serif);color:var(--cream);margin:10px 0 14px">Get in Touch with MSR Foods</h1>
+          <h1 style="font:600 clamp(2.2rem, 4.5vw, 3.4rem) var(--serif);color:var(--cream);margin:10px 0 14px">Get in Touch with MSR Natural Foods</h1>
           <p style="font-size:clamp(15px, 1.6vw, 18px);line-height:1.7;color:var(--mute-dark);max-width:640px;margin:0 auto">
             Have questions about our artisanal honey nut mix, wholesale orders, or nationwide delivery? Our team is available 24/7.
           </p>
@@ -2089,7 +2089,7 @@ views.contact = () => {
           <div class="cinfo">
             
             <!-- 1. Phone Support -->
-            <a class="cinfo-card cinfo-card-phone" href="tel:${C.phoneIntl}" aria-label="Call MSR Foods Customer Support">
+            <a class="cinfo-card cinfo-card-phone" href="tel:${C.phoneIntl}" aria-label="Call MSR Natural Foods Customer Support">
               <div class="cinfo-icon cinfo-icon-phone">${ICON.phone}</div>
               <div class="cinfo-body">
                 <span class="cinfo-label">Customer Support Phone</span>
@@ -2100,7 +2100,7 @@ views.contact = () => {
 
             <!-- 2. WhatsApp Direct -->
             ${C.whatsapp ? `
-              <a class="cinfo-card cinfo-card-wa" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent('Hi MSR Foods team, I have an inquiry regarding your products.')}" target="_blank" rel="noopener" aria-label="WhatsApp MSR Foods">
+              <a class="cinfo-card cinfo-card-wa" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent('Hi MSR Natural Foods team, I have an inquiry regarding your products.')}" target="_blank" rel="noopener" aria-label="WhatsApp MSR Natural Foods">
                 <div class="cinfo-icon cinfo-icon-wa">${ICON.whatsapp}</div>
                 <div class="cinfo-body">
                   <span class="cinfo-label cinfo-label-wa">WhatsApp Direct</span>
@@ -2111,7 +2111,7 @@ views.contact = () => {
             ` : ""}
 
             <!-- 3. Official Email -->
-            <a class="cinfo-card cinfo-card-mail" href="mailto:${C.email}" aria-label="Email MSR Foods">
+            <a class="cinfo-card cinfo-card-mail" href="mailto:${C.email}" aria-label="Email MSR Natural Foods">
               <div class="cinfo-icon cinfo-icon-mail">${ICON.mail}</div>
               <div class="cinfo-body">
                 <span class="cinfo-label">Official Email</span>
@@ -2121,7 +2121,7 @@ views.contact = () => {
             </a>
 
             <!-- 4. Location -->
-            <a class="cinfo-card cinfo-card-pin" href="https://share.google/4qYt5oe9pBqKFpKce" target="_blank" rel="noopener" aria-label="View MSR Foods on Google Maps">
+            <a class="cinfo-card cinfo-card-pin" href="https://share.google/4qYt5oe9pBqKFpKce" target="_blank" rel="noopener" aria-label="View MSR Natural Foods on Google Maps">
               <div class="cinfo-icon cinfo-icon-pin">${ICON.pin}</div>
               <div class="cinfo-body">
                 <span class="cinfo-label">Location</span>
@@ -2169,7 +2169,7 @@ views.contact = () => {
                 <span style="font-size:12px;font-weight:700;color:#6b5d4b;text-transform:uppercase;letter-spacing:0.05em">or connect instantly</span>
                 <span style="flex:1;height:1px;background:rgba(27,21,12,0.12)"></span>
               </div>
-              <a class="btn btn-line btn-block btn-wa-chat" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent('Hi MSR Foods team, I am contacting you from the website.')}" target="_blank" rel="noopener" style="border:2px solid #25D366;color:#047857;background:#f0fdf4;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px">
+              <a class="btn btn-line btn-block btn-wa-chat" href="https://wa.me/${C.whatsapp}?text=${encodeURIComponent('Hi MSR Natural Foods team, I am contacting you from the website.')}" target="_blank" rel="noopener" style="border:2px solid #25D366;color:#047857;background:#f0fdf4;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px">
                 ${ICON.whatsapp} Chat on WhatsApp Direct
               </a>
             ` : ""}
@@ -2463,7 +2463,7 @@ function openOrderReceiptDialog(orderId) {
 
   const C = (window.BRAND_CONFIG && window.BRAND_CONFIG.contact) || {};
   const recipientEmail = (o.customer && o.customer.email) || o.email || C.email || "msrfoods.official@gmail.com";
-  const brandName = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand && window.BRAND_CONFIG.brand.name) || "MSR Foods";
+  const brandName = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand && window.BRAND_CONFIG.brand.name) || "MSR Natural Foods";
   const payMethod = (window.BRAND_CONFIG && window.BRAND_CONFIG.payments || []).find(p => p.id === (o.paymentMethod || o.pay)) || { name: (o.paymentMethod || o.pay || "Cash on Delivery") };
 
   const receiptLines = [

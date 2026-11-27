@@ -5,7 +5,7 @@
     "@id": "https://msrfoodsofficial.food/#organization",
     "name": "MSR Natural Foods",
     "legalName": "MSR Natural Foods",
-    "alternateName": ["MSR", "MSR Natural Foods", "MSR Foods", "MSR Foods Pakistan"],
+    "alternateName": ["MSR", "MSR Natural Foods", "MSR Natural Foods", "MSR Natural Foods Pakistan"],
     "url": "https://msrfoodsofficial.food",
     "logo": {
       "@type": "ImageObject",
@@ -67,7 +67,7 @@
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "MSR Foods Product Catalog",
+      "name": "MSR Natural Foods Product Catalog",
       "url": "https://msrfoodsofficial.food/catalog.json"
     },
     "aggregateRating": {
@@ -81,7 +81,7 @@
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "MSR Foods — Honey Nut Mix Products",
+    "name": "MSR Natural Foods — Honey Nut Mix Products",
     "url": "https://msrfoodsofficial.food",
     "numberOfItems": 3,
     "itemListElement": [
@@ -98,7 +98,7 @@
           "image": "https://msrfoodsofficial.food/assets/images/products/500g.webp",
           "brand": {
             "@type": "Brand",
-            "name": "MSR Foods"
+            "name": "MSR Natural Foods"
           },
           "category": "Food & Beverages > Snacks > Nut & Seed Mixes",
           "material": "Raw mountain honey, California almonds, Kashmiri walnuts, cashews, Iranian pistachios, peanuts, pumpkin seeds, sunflower seeds, sesame seeds",
@@ -126,7 +126,7 @@
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {
               "@type": "Organization",
-              "name": "MSR Foods"
+              "name": "MSR Natural Foods"
             },
             "shippingDetails": {
               "@type": "OfferShippingDetails",
@@ -241,7 +241,7 @@
           "image": "https://msrfoodsofficial.food/assets/images/products/1kg.webp",
           "brand": {
             "@type": "Brand",
-            "name": "MSR Foods"
+            "name": "MSR Natural Foods"
           },
           "category": "Food & Beverages > Snacks > Nut & Seed Mixes",
           "material": "Raw mountain honey, California almonds, Kashmiri walnuts, cashews, Iranian pistachios, peanuts, pumpkin seeds, sunflower seeds, sesame seeds",
@@ -269,7 +269,7 @@
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {
               "@type": "Organization",
-              "name": "MSR Foods"
+              "name": "MSR Natural Foods"
             },
             "shippingDetails": {
               "@type": "OfferShippingDetails",
@@ -384,7 +384,7 @@
           "image": "https://msrfoodsofficial.food/assets/images/products/250g.webp",
           "brand": {
             "@type": "Brand",
-            "name": "MSR Foods"
+            "name": "MSR Natural Foods"
           },
           "category": "Food & Beverages > Snacks > Nut & Seed Mixes",
           "material": "Raw mountain honey, California almonds, Kashmiri walnuts, cashews, Iranian pistachios, peanuts, pumpkin seeds, sunflower seeds, sesame seeds",
@@ -412,7 +412,7 @@
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {
               "@type": "Organization",
-              "name": "MSR Foods"
+              "name": "MSR Natural Foods"
             },
             "shippingDetails": {
               "@type": "OfferShippingDetails",

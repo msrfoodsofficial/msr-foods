@@ -1,4 +1,4 @@
-# MSR Foods — Enterprise Multi-Niche E-Commerce & Admin Platform
+# MSR Natural Foods — Enterprise Multi-Niche E-Commerce & Admin Platform
 
 > A production-grade, white-label e-commerce storefront and live merchant operations dashboard backed by **Cloudflare Pages** and serverless **Cloudflare D1 SQL Database** ($0/month).
 
@@ -92,4 +92,4 @@ Follow the comprehensive steps in [`CLOUDFLARE_D1_SETUP.md`](CLOUDFLARE_D1_SETUP
 ---
 
 ## 📄 License & Ownership
-Copyright © 2026 MSR Foods. All rights reserved.
+Copyright © 2026 MSR Natural Foods. All rights reserved.

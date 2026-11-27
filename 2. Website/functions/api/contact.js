@@ -157,7 +157,7 @@ export async function onRequestPost(context) {
                 <div style="background: #ffffff; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; font-size: 15px; line-height: 1.7; color: #111827; white-space: pre-wrap;">${cleanMsg}</div>
               </div>
               <div style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid #f3f4f6;">
-                <a href="mailto:${cleanEmail}?subject=${encodeURIComponent('Re: Your inquiry to MSR Foods')}" style="display: inline-block; background: #140f08; color: #f7de8f; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 700; font-size: 14px;">
+                <a href="mailto:${cleanEmail}?subject=${encodeURIComponent('Re: Your inquiry to MSR Natural Foods')}" style="display: inline-block; background: #140f08; color: #f7de8f; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 700; font-size: 14px;">
                   ✉️ Reply to Customer via Email
                 </a>
                 ${waUrl ? `
@@ -168,7 +168,7 @@ export async function onRequestPost(context) {
               </div>
             </div>
             <div style="background: #f9fafb; padding: 14px 32px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #6b7280; text-align: center;">
-              Sent via MSR Foods Online Store Notification System · https://msrfoodsofficial.food
+              Sent via MSR Natural Foods Online Store Notification System · https://msrfoodsofficial.food
             </div>
           </div>
         `;
@@ -180,7 +180,7 @@ export async function onRequestPost(context) {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            from: "MSR Foods Contact <onboarding@resend.dev>",
+            from: "MSR Natural Foods Contact <onboarding@resend.dev>",
             to: [targetEmail],
             reply_to: cleanEmail,
             subject: `📬 Customer Inquiry: ${cleanName} (${cleanEmail})`,

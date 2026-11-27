@@ -1,4 +1,4 @@
-# robots.txt — MSR Foods (msrfoodsofficial.food)
+# robots.txt — MSR Natural Foods (msrfoodsofficial.food)
 # Updated: 2026-10-30
 
 # ─── Allowed: Major Search Engines ───────────────────────────────────────────

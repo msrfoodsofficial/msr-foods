@@ -3179,10 +3179,10 @@ async function restockProduct(productId) {
   const phoneList = pending.map(c => c.customer_phone).filter(Boolean);
 
   const productUrl = `https://msrfoodsofficial.food/#/product/${target.slug || target.id}`;
-  const emailSubject = `MSR Foods: ${target.title} is Back in Stock!`;
+  const emailSubject = `MSR Natural Foods: ${target.title} is Back in Stock!`;
   const emailBody = `Salam / Hello!
 
-Great news! The product you asked to be notified about, "${target.title} (${target.weight || 'Standard'})", is now back in stock and ready to order at MSR Foods!
+Great news! The product you asked to be notified about, "${target.title} (${target.weight || 'Standard'})", is now back in stock and ready to order at MSR Natural Foods!
 
 You can order directly online right now:
 ${productUrl}
@@ -3190,7 +3190,7 @@ ${productUrl}
 Fast nationwide delivery across Pakistan with Cash on Delivery is available.
 
 Warm regards,
-MSR Foods Team
+MSR Natural Foods Team
 Official Store: https://msrfoodsofficial.food
 WhatsApp Support: 0336-8835501`;
 
@@ -3283,7 +3283,7 @@ WhatsApp Support: 0336-8835501`;
                 <tbody>
                   ${pending.map(c => {
                     const cleanPhone = (c.customer_phone || '').replace(/[^0-9]/g, '');
-                    const waText = encodeURIComponent(`Salam ${c.customer_name || ''}! ${target.title} is now back in stock at MSR Foods! Order here: ${productUrl}`);
+                    const waText = encodeURIComponent(`Salam ${c.customer_name || ''}! ${target.title} is now back in stock at MSR Natural Foods! Order here: ${productUrl}`);
                     const waUrl = cleanPhone ? `https://wa.me/${cleanPhone.startsWith('92') ? cleanPhone : ('92' + cleanPhone.replace(/^0/, ''))}?text=${waText}` : '';
                     const mailSingleUrl = c.customer_email ? `mailto:${c.customer_email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}` : '';
                     return `

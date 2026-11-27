@@ -13,7 +13,8 @@
 const BRAND_CONFIG = {
   // Brand Identity
   brand: {
-    name: "MSR",
+    name: "MSR Natural Foods",
+    shortName: "MSR",
     fullName: "MSR Natural Foods",
     tagline: "Pure Taste. Natural Goodness.",
     slogan: "Quality Built For You",

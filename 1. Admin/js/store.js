@@ -841,7 +841,7 @@ function updateOrderStatusInDb(orderId, newStatus, note = "", trackingInfo = nul
 
 // Generate luxury WhatsApp confirmation receipt
 function generateOrderWhatsAppMessage(order) {
-  const brand = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR Foods" };
+  const brand = (window.BRAND_CONFIG && window.BRAND_CONFIG.brand) || { name: "MSR Natural Foods" };
   const cust = order.customer || { name: order.name, phone: order.phone, address: order.addr, city: order.city };
   const itemsText = (order.items || []).map(i => `• ${i.name} (${i.weight || "Standard"}) × ${i.qty} = PKR ${(i.qty * i.price).toLocaleString()}`).join("\n");
   const trackUrl = `${window.location.origin}${window.location.pathname}#/track/${order.id}`;

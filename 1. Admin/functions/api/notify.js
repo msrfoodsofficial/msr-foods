@@ -215,7 +215,7 @@ async function sendAdminRestockAlertEmail(data, env) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        from: "MSR Foods Restock Alert <onboarding@resend.dev>",
+        from: "MSR Natural Foods Restock Alert <onboarding@resend.dev>",
         to: [targetEmail],
         subject: "🔔 Restock Waitlist Request: " + titleWithWeight + " (" + (phone || email || "Customer") + ")",
         html: html

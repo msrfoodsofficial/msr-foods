@@ -1,4 +1,4 @@
-# MSR Foods — Project Checkpoint
+# MSR Natural Foods — Project Checkpoint
 **Saved: 2026-11-03 | Conversation ID: 52cd5614-c789-480e-8f95-73a76ff439ab**
 
 ---
@@ -143,11 +143,11 @@ fc586e0  feat: AEO+LLMO static semantic layer in website body
    - "Best Natural Foods for PCOS in Pakistan"
    - "Natural Protein Sources for Gym in Pakistan"
    - "What is Talbina (Talbeena) and Its Benefits"
-5. **Google Business Profile** → Create listing for MSR Foods
+5. **Google Business Profile** → Create listing for MSR Natural Foods
 6. **Chatbot** — Tidio/Crisp widget (easy) or Gemini API chatbot (advanced)
 
 ### Later (Authority Building)
-7. Wikidata entity for "MSR Foods" (Q141989418) ✅
+7. Wikidata entity for "MSR Natural Foods" (Q141989418) ✅
 8. Official Brand Story & About Us redesigned with warm surfaces, brand pillars & new logo ✅
 9. Official YouTube Channel integrated: https://www.youtube.com/@MSRFoods-official-pk ✅
 10. Press mentions in food/health blogs
@@ -173,7 +173,7 @@ fc586e0  feat: AEO+LLMO static semantic layer in website body
 ## 📞 Brand Reference
 
 ```
-Brand:    MSR Foods
+Brand:    MSR Natural Foods
 Tagline:  Pure Taste. Natural Goodness.
 Site:     https://msrfoodsofficial.food
 Phone:    +92 315 9935600

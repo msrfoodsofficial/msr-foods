@@ -1,13 +1,13 @@
 export async function onRequestGet() {
   const manifest = {
     "version": "1.0",
-    "name": "MSR Foods",
-    "description": "MSR Foods is a premium Pakistani national e-commerce brand delivering handcrafted honey nut mixes and natural superfoods nationwide across Pakistan with Cash on Delivery (COD).",
+    "name": "MSR Natural Foods",
+    "description": "MSR Natural Foods is a premium Pakistani national e-commerce brand delivering handcrafted honey nut mixes and natural superfoods nationwide across Pakistan with Cash on Delivery (COD).",
     "url": "https://msrfoodsofficial.food",
     "entries": [
       {
         "identifier": "msr-catalog",
-        "displayName": "MSR Foods Product Catalog",
+        "displayName": "MSR Natural Foods Product Catalog",
         "type": "application/json",
         "url": "https://msrfoodsofficial.food/catalog.json",
         "description": "Product catalog containing details, sizes, pricing, and availability.",
@@ -19,7 +19,7 @@ export async function onRequestGet() {
       },
       {
         "identifier": "msr-sitemap",
-        "displayName": "MSR Foods Sitemap",
+        "displayName": "MSR Natural Foods Sitemap",
         "type": "application/xml",
         "url": "https://msrfoodsofficial.food/sitemap.xml",
         "description": "XML sitemap of all indexed storefront and article URLs.",
@@ -31,7 +31,7 @@ export async function onRequestGet() {
       },
       {
         "identifier": "msr-llms-guide",
-        "displayName": "MSR Foods LLM Knowledge Brief",
+        "displayName": "MSR Natural Foods LLM Knowledge Brief",
         "type": "text/markdown",
         "url": "https://msrfoodsofficial.food/llms.txt",
         "description": "Plain text brand, product, and entity guide for AI agents and LLMs.",

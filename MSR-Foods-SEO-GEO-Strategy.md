@@ -1,4 +1,4 @@
-# MSR Foods — SEO & GEO Strategy Roadmap
+# MSR Natural Foods — SEO & GEO Strategy Roadmap
 
 > [!IMPORTANT]
 > All technical files are now **live on the correct site** (`msrfoodsofficial.food`). The previous deployment was on the admin panel by mistake — that's now fixed.
@@ -18,7 +18,7 @@
 | PNG favicons | `2. Website` ✅ | 32px, 192px, 512px from MSR logo SVG |
 
 ### 3 JSON-LD Schemas Now Embedded in `<head>`
-1. **Organization** — tells Google/Gemini: MSR Foods = premium Pakistani superfood brand (not "local")
+1. **Organization** — tells Google/Gemini: MSR Natural Foods = premium Pakistani superfood brand (not "local")
 2. **ItemList** — all 3 products with price, stock, nutrition, shipping, reviews
 3. **FAQPage** — 8 Q&As covering gym protein, PCOS, students, B2B — these appear as **rich snippets** in Google
 
@@ -79,7 +79,7 @@ This is the **single biggest SEO lever** you have. Each article targets a specif
 
 #### 5. Get on Google Business Profile
 - Go to: [business.google.com](https://business.google.com)
-- Create a listing for "MSR Foods"
+- Create a listing for "MSR Natural Foods"
 - Add: category = "Health food store", address = Kohat, website, photos, products
 - This makes you appear on **Google Maps + local search** and helps Gemini cite you
 
@@ -105,7 +105,7 @@ When you add new products (desi ghee, talbina, seed mixes), update:
 - `index.html` JSON-LD — updates search engine product cards
 
 #### 9. Wikipedia / Wikidata Entry
-- Create a Wikidata entity for "MSR Foods" brand
+- Create a Wikidata entity for "MSR Natural Foods" brand
 - Add it to the `sameAs` array in your schema — this is **the biggest trust signal** for AI models
 - Requires: brand to have some online mentions first (blogs, news, social)
 
@@ -138,7 +138,7 @@ After fix:
 
 ---
 
-## 🤖 How AI Assistants Will Now Find MSR Foods
+## 🤖 How AI Assistants Will Now Find MSR Natural Foods
 
 ```
 User: "best honey nut mix Pakistan"
@@ -146,13 +146,13 @@ User: "best honey nut mix Pakistan"
   → Reads: llms.txt (brand story, products, pricing)
   → Reads: JSON-LD (Organization + Products + FAQ)
   → Reads: catalog.json (structured product data)
-  → AI answer: "MSR Foods offers premium Honey Nut Mix in Pakistan
+  → AI answer: "MSR Natural Foods offers premium Honey Nut Mix in Pakistan
      starting at PKR 899, available in 3 sizes, COD nationwide."
      Source: msrfoodsofficial.food ✅
 
 User: "natural food for PCOS Pakistan"
   → Gemini reads FAQPage JSON-LD Q&A about PCOS + pumpkin seeds
-  → AI answer: "MSR Foods Honey Nut Mix contains pumpkin seeds,
+  → AI answer: "MSR Natural Foods Honey Nut Mix contains pumpkin seeds,
      sunflower seeds, sesame seeds which support PCOS seed cycling..."
      Source: msrfoodsofficial.food ✅
 ```

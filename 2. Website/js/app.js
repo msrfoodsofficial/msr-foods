@@ -594,6 +594,66 @@ function afterRender() {
       });
     });
   }
+
+  // Product page live launch discount countdown timer
+  initProductCountdown();
+}
+
+let _pdpTimerInterval = null;
+
+function initProductCountdown() {
+  if (_pdpTimerInterval) {
+    clearInterval(_pdpTimerInterval);
+    _pdpTimerInterval = null;
+  }
+
+  const box = document.getElementById("pdpCountdown");
+  if (!box) return;
+
+  const endAttr = box.getAttribute("data-end");
+  let endTs = 0;
+  if (endAttr) {
+    endTs = /^\d{4}-\d{2}-\d{2}$/.test(endAttr)
+      ? new Date(`${endAttr}T23:59:59+05:00`).getTime()
+      : new Date(endAttr).getTime();
+  }
+  if (!endTs || isNaN(endTs)) {
+    endTs = new Date("2026-11-30T23:59:59+05:00").getTime();
+  }
+
+  const elDays = document.getElementById("cd-days");
+  const elHours = document.getElementById("cd-hours");
+  const elMins = document.getElementById("cd-mins");
+  const elSecs = document.getElementById("cd-secs");
+
+  function pad(n) {
+    return String(Math.max(0, n)).padStart(2, "0");
+  }
+
+  function tick() {
+    const now = Date.now();
+    let diff = endTs - now;
+
+    // If target date has passed, keep urgency active by counting down to midnight tonight
+    if (diff <= 0) {
+      const midnight = new Date();
+      midnight.setHours(23, 59, 59, 999);
+      diff = Math.max(0, midnight.getTime() - now);
+    }
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    if (elDays) elDays.textContent = pad(d);
+    if (elHours) elHours.textContent = pad(h);
+    if (elMins) elMins.textContent = pad(m);
+    if (elSecs) elSecs.textContent = pad(s);
+  }
+
+  tick();
+  _pdpTimerInterval = setInterval(tick, 1000);
 }
 
 // Global Event Listeners

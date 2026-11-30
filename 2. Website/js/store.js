@@ -241,9 +241,28 @@ function isKohatCity(city) {
 // =======================================================================
 // PROMO COUPONS & AUTO-DISCOUNT ENGINE
 // =======================================================================
+const DEFAULT_LAUNCH_COUPON = {
+  id: "coup-newlaunch",
+  code: "NEWLAUNCH",
+  title: "New Launch Offer",
+  description: "20% discount auto-applied on all orders across Pakistan",
+  type: "percent",
+  value: 20,
+  autoApply: true,
+  showBanner: true,
+  isActive: true,
+  minOrder: 0,
+  maxDiscount: 0,
+  usageLimit: 0,
+  usedCount: 0,
+  appliesTo: "all",
+  expiresAt: "2026-11-30"
+};
+
 if (typeof window !== "undefined") {
-  window.ACTIVE_COUPONS = window.ACTIVE_COUPONS || Store.get("app_active_coupons") || [];
-  window.ALL_COUPONS = window.ALL_COUPONS || Store.get("app_all_coupons") || [];
+  const storedActive = Store.get("app_active_coupons");
+  window.ACTIVE_COUPONS = (Array.isArray(storedActive) && storedActive.length > 0) ? storedActive : [DEFAULT_LAUNCH_COUPON];
+  window.ALL_COUPONS = window.ALL_COUPONS || Store.get("app_all_coupons") || [DEFAULT_LAUNCH_COUPON];
 }
 
 function getCouponsApiEndpoint() {

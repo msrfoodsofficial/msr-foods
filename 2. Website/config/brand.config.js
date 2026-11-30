@@ -24,6 +24,16 @@ const BRAND_CONFIG = {
     defaultTheme: "luxury-gold"
   },
 
+  // Active Launch Promotion & Urgency Countdown
+  launchOffer: {
+    code: "NEWLAUNCH",
+    discountPercent: 20,
+    title: "New Launch Offer",
+    badge: "20% OFF — NEW LAUNCH",
+    endDate: "2026-11-30T23:59:59+05:00",
+    description: "Launch celebration discount auto-applied on checkout across Pakistan"
+  },
+
   // Logo Configuration
   logo: {
     type: "image", // "image" or "text"

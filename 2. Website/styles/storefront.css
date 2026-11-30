@@ -3474,3 +3474,137 @@ select:-webkit-autofill:focus {
   font-size: 12px !important;
   font-weight: 700 !important;
 }
+
+/* =======================================================================
+   High-Conversion Launch Discount Countdown Timer (Product Page)
+   ======================================================================= */
+.pdp-countdown-card {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #140f08 0%, #20170d 100%);
+  border: 1.5px solid #d6a736;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(247, 222, 143, 0.2);
+  color: #fffdfa;
+  overflow: hidden;
+}
+
+.pdp-cd-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pdp-cd-icon {
+  font-size: 16px;
+  display: inline-block;
+  animation: pdpPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes pdpPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.22); opacity: 0.85; }
+}
+
+.pdp-cd-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f7de8f;
+  flex: 1;
+}
+
+.pdp-cd-badge {
+  background: #047857;
+  color: #ffffff;
+  padding: 2.5px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pdp-cd-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  max-width: 420px;
+}
+
+.pdp-cd-item {
+  flex: 1;
+  min-width: 60px;
+  padding: 8px 6px 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 167, 54, 0.35);
+  border-radius: 9px;
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.pdp-cd-num {
+  display: block;
+  font-family: var(--serif, 'Fraunces', serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: #f7de8f;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.pdp-cd-lbl {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #d9ccaa;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+.pdp-cd-sep {
+  font-size: 18px;
+  font-weight: 700;
+  color: #d6a736;
+  padding-bottom: 12px;
+  user-select: none;
+}
+
+.pdp-cd-footer {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(214, 167, 54, 0.18);
+  font-size: 12px;
+  color: #e5ded2;
+  line-height: 1.45;
+}
+
+.pdp-cd-footer strong {
+  color: #f7de8f;
+}
+
+@media (max-width: 480px) {
+  .pdp-countdown-card {
+    padding: 12px 14px;
+  }
+  .pdp-cd-grid {
+    gap: 4px;
+  }
+  .pdp-cd-item {
+    min-width: 48px;
+    padding: 6px 3px 5px;
+  }
+  .pdp-cd-num {
+    font-size: 18px;
+  }
+  .pdp-cd-lbl {
+    font-size: 8.5px;
+  }
+  .pdp-cd-sep {
+    font-size: 15px;
+  }
+}

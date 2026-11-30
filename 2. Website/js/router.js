@@ -491,6 +491,11 @@ views.product = (slug) => {
   const promoExp = (promo && promo.coupon && promo.coupon.expiresAt && typeof formatCouponExpiry === "function")
     ? formatCouponExpiry(promo.coupon.expiresAt)
     : "";
+  const cdTarget = (promo && promo.coupon && promo.coupon.expiresAt) || (window.BRAND_CONFIG && window.BRAND_CONFIG.launchOffer && window.BRAND_CONFIG.launchOffer.endDate) || "2026-11-30";
+  const promoTitle = (promo && promo.coupon && promo.coupon.title) || "New Launch Offer";
+  const promoCode = (promo && promo.coupon && promo.coupon.code) || "NEWLAUNCH";
+  const promoBadge = (promo && promo.badgeText) || "20% OFF";
+  const promoSavings = (promo && promo.savings) ? money(promo.savings) : (p && p.price ? money(Math.round(p.price * 0.2)) : "PKR 400");
 
   return {
     title: `${p.name} (${p.weight}) | ${window.BRAND_CONFIG.brand.name}`,
@@ -534,12 +539,38 @@ views.product = (slug) => {
                   <small>${p.netWeight}</small>
                 `}
               </div>
-              ${promo ? `
-                <div class="pdp-promo-box">
-                  <div style="font-weight:700;color:#14100a;font-size:13.5px">${esc(promo.coupon.title)} · ${promo.badgeText}</div>
-                  <div style="font-size:12.5px;color:#524737;margin-top:2px">
-                    ${promo.coupon.autoApply ? `Auto-applied at checkout with code <b>${esc(promo.coupon.code)}</b>` : `Use promo code <b>${esc(promo.coupon.code)}</b>`}
-                    ${promoExp ? ` · Valid through <b>${promoExp}</b>` : ""}
+              ${!isOutOfStock ? `
+                <div class="pdp-countdown-card" id="pdpCountdown" data-end="${esc(cdTarget)}" role="timer" aria-live="polite">
+                  <div class="pdp-cd-header">
+                    <span class="pdp-cd-icon" aria-hidden="true">⚡</span>
+                    <span class="pdp-cd-title">${esc(promoTitle)} · Ends In:</span>
+                    <span class="pdp-cd-badge">${esc(promoBadge)}</span>
+                  </div>
+
+                  <div class="pdp-cd-grid">
+                    <div class="pdp-cd-item">
+                      <span class="pdp-cd-num" id="cd-days">00</span>
+                      <span class="pdp-cd-lbl">Days</span>
+                    </div>
+                    <span class="pdp-cd-sep">:</span>
+                    <div class="pdp-cd-item">
+                      <span class="pdp-cd-num" id="cd-hours">00</span>
+                      <span class="pdp-cd-lbl">Hours</span>
+                    </div>
+                    <span class="pdp-cd-sep">:</span>
+                    <div class="pdp-cd-item">
+                      <span class="pdp-cd-num" id="cd-mins">00</span>
+                      <span class="pdp-cd-lbl">Minutes</span>
+                    </div>
+                    <span class="pdp-cd-sep">:</span>
+                    <div class="pdp-cd-item">
+                      <span class="pdp-cd-num" id="cd-secs">00</span>
+                      <span class="pdp-cd-lbl">Seconds</span>
+                    </div>
+                  </div>
+
+                  <div class="pdp-cd-footer">
+                    <span>🎟️ Auto-applied at checkout with code <strong>${esc(promoCode)}</strong> · Save <strong>${promoSavings}</strong> per jar</span>
                   </div>
                 </div>
               ` : ""}

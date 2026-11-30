@@ -129,15 +129,79 @@ const INGREDIENTS = [
   { name: "Sesame Seeds", key: "sesame_seeds", img: "assets/images/ingredients/sesame_seeds.webp", desc: "Toasted golden sesame seeds delivering rich calcium, copper & nutty aroma." }
 ];
 
+const LABEL_NUTRITION_500G = {
+  energy: 2285,
+  energyUnit: "kcal",
+  protein: 58.0,
+  totalFat: 140.0,
+  saturatedFat: 17.0,
+  unsaturatedFat: 123.0,
+  carbohydrates: 242.5,
+  dietaryFiber: 22.0,
+  totalSugars: 199.5,
+  sodium: 31
+};
+
+const LABEL_VITAMINS_MINERALS_500G = [
+  { name: "Vitamin E", amount: 26.5, decimals: 1, unit: "mg" },
+  { name: "Vitamin B1 (Thiamine)", amount: 1.50, decimals: 2, unit: "mg" },
+  { name: "Vitamin B2 (Riboflavin)", amount: 0.80, decimals: 2, unit: "mg" },
+  { name: "Vitamin B6", amount: 1.50, decimals: 2, unit: "mg" },
+  { name: "Folate (Vitamin B9)", amount: 327.5, decimals: 1, unit: "µg" },
+  { name: "Vitamin A", amount: 3.5, decimals: 1, unit: "µg" },
+  { name: "Vitamin C", amount: 4.0, decimals: 1, unit: "mg" },
+  { name: "Zinc", amount: 11.70, decimals: 2, unit: "mg" },
+  { name: "Magnesium", amount: 696, decimals: 0, unit: "mg" },
+  { name: "Iron", amount: 14.10, decimals: 2, unit: "mg" }
+];
+
+function getNutritionForWeight(weightStr) {
+  let mult = 1.0;
+  const w = String(weightStr || "").toLowerCase();
+  if (w.includes("250")) mult = 0.5;
+  else if (w.includes("1kg") || w.includes("1000")) mult = 2.0;
+  else if (w.includes("pack of 3") || w.includes("gift box") || w.includes("1.75")) mult = 3.5;
+  else mult = 1.0;
+
+  const fmt = (n, decimals = 1) => {
+    const v = n * mult;
+    if (decimals === 0) {
+      return Math.round(v).toLocaleString();
+    }
+    if (v >= 1000) {
+      return (Number.isInteger(v) ? v : Number(v.toFixed(decimals))).toLocaleString();
+    }
+    return v.toFixed(decimals);
+  };
+
+  return {
+    multiplier: mult,
+    energy: `${fmt(LABEL_NUTRITION_500G.energy, 0)} kcal`,
+    protein: `${fmt(LABEL_NUTRITION_500G.protein, 1)} g`,
+    totalFat: `${fmt(LABEL_NUTRITION_500G.totalFat, 1)} g`,
+    saturatedFat: `${fmt(LABEL_NUTRITION_500G.saturatedFat, 1)} g`,
+    unsaturatedFat: `${fmt(LABEL_NUTRITION_500G.unsaturatedFat, 1)} g`,
+    carbohydrates: `${fmt(LABEL_NUTRITION_500G.carbohydrates, 1)} g`,
+    dietaryFiber: `${fmt(LABEL_NUTRITION_500G.dietaryFiber, 1)} g`,
+    totalSugars: `${fmt(LABEL_NUTRITION_500G.totalSugars, 1)} g`,
+    sodium: `${fmt(LABEL_NUTRITION_500G.sodium, 0)} mg`,
+    vitamins: LABEL_VITAMINS_MINERALS_500G.map(v => ({
+      name: v.name,
+      amount: `${fmt(v.amount, v.decimals)} ${v.unit}`
+    }))
+  };
+}
+
 const NUTRITION_FACTS = [
-  ["Energy", "510 kcal / 2,130 kJ"],
-  ["Protein", "15.4 g"],
-  ["Total Fat", "32.8 g"],
-  ["- Saturated Fat", "4.2 g"],
-  ["Carbohydrates", "41.6 g"],
-  ["- Natural Sugars (from Honey)", "34.0 g"],
-  ["Dietary Fiber", "6.2 g"],
-  ["Sodium", "18 mg"]
+  ["Energy (Calories)", "2,285 kcal"],
+  ["Protein", "58.0 g"],
+  ["Total Fat", "140.0 g"],
+  ["- Saturated Fat", "17.0 g"],
+  ["- Unsaturated Fat", "123.0 g"],
+  ["Carbohydrates", "242.5 g"],
+  ["- Dietary Fiber", "22.0 g"],
+  ["- Total Sugars", "199.5 g"],
+  ["Sodium", "31 mg"]
 ];
 
 const FAQS = [
@@ -151,8 +215,11 @@ if (typeof window !== "undefined") {
   window.PRODUCTS = PRODUCTS;
   window.INGREDIENTS = INGREDIENTS;
   window.NUTRITION_FACTS = NUTRITION_FACTS;
+  window.LABEL_NUTRITION_500G = LABEL_NUTRITION_500G;
+  window.LABEL_VITAMINS_MINERALS_500G = LABEL_VITAMINS_MINERALS_500G;
+  window.getNutritionForWeight = getNutritionForWeight;
   window.FAQS = FAQS;
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { PRODUCTS, INGREDIENTS, NUTRITION_FACTS, FAQS };
+  module.exports = { PRODUCTS, INGREDIENTS, NUTRITION_FACTS, LABEL_NUTRITION_500G, LABEL_VITAMINS_MINERALS_500G, getNutritionForWeight, FAQS };
 }

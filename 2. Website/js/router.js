@@ -577,6 +577,25 @@ function renderPdpCrossSell(currentProduct, allProducts) {
 }
 
 function renderPdpTabs(p) {
+  const nut = (typeof getNutritionForWeight === "function")
+    ? getNutritionForWeight(p.weight || p.netWeight || p.id)
+    : {
+        energy: "2,285 kcal",
+        protein: "58.0 g",
+        totalFat: "140.0 g",
+        saturatedFat: "17.0 g",
+        unsaturatedFat: "123.0 g",
+        carbohydrates: "242.5 g",
+        dietaryFiber: "22.0 g",
+        totalSugars: "199.5 g",
+        sodium: "31 mg",
+        vitamins: []
+      };
+
+  const labelWeightTitle = (p.id === "msr-bundle-3")
+    ? "Per Pack of 3 (1.75kg Total)"
+    : `Per ${p.weight || "500g"} Jar`;
+
   return `
     <div class="pdp-tabs-wrap">
       <div class="pdp-tabs-nav" role="tablist" aria-label="Product Information">
@@ -595,7 +614,7 @@ function renderPdpTabs(p) {
           <div class="pdp-tab-prose">
             <h3 class="pdp-tab-heading">Artisanal Honey &amp; Roasted Nut Craft</h3>
             <p>${p.fullDesc}</p>
-            <p>Each jar is packed with whole California almonds, Kashmiri walnuts, creamy cashews, Iranian pistachios, and golden roasted peanuts bathed in 100% pure mountain honey. No water dilution, no sugar syrups, and no artificial thickeners.</p>
+            <p>Each jar is packed with whole California almonds, Kashmiri walnuts, creamy cashews, Iranian pistachios, golden roasted peanuts, and nutrient-dense seeds bathed in 100% pure mountain honey. No water dilution, no sugar syrups, and no artificial thickeners.</p>
             <div class="pdp-desc-highlights">
               <div class="pdp-desc-feat">
                 <span class="pdp-desc-icon">🍯</span>
@@ -607,7 +626,7 @@ function renderPdpTabs(p) {
               <div class="pdp-desc-feat">
                 <span class="pdp-desc-icon">🥜</span>
                 <div>
-                  <strong>Whole Premium Dry Fruits</strong>
+                  <strong>Whole Premium Dry Fruits &amp; Seeds</strong>
                   <span>Hand-sorted and gently batch-roasted for signature fresh crunch.</span>
                 </div>
               </div>
@@ -639,9 +658,9 @@ function renderPdpTabs(p) {
             <div class="pdp-allergen-card">
               <div class="pdp-allergen-header">
                 <span class="pdp-allergen-alert">⚠️</span>
-                <strong>Allergen Advisory Notice</strong>
+                <strong>Allergen Warning</strong>
               </div>
-              <p>Contains tree nuts (almonds, walnuts, cashews, pistachios) and peanuts. Packed in a facility that strictly handles whole dry fruits and raw natural honey.</p>
+              <p>Contains nuts, peanuts and seeds. People with food allergies should consult their doctor before consuming this product.</p>
             </div>
             <div class="pdp-purity-guarantee">
               <span class="pdp-purity-badge">100% Purity Guarantee</span>
@@ -660,18 +679,42 @@ function renderPdpTabs(p) {
                     <tr><td>Net Weight</td><td><strong>${esc(p.netWeight)}</strong></td></tr>
                     <tr><td>Packaging</td><td>${esc(p.packaging)}</td></tr>
                     <tr><td>Shelf Life</td><td>${esc(p.shelfLife)}</td></tr>
-                    <tr><td>Country of Origin</td><td>Pakistan</td></tr>
-                    <tr><td>Storage Instructions</td><td>Store in a cool, dry place away from direct sunlight. Refrigerate after opening for extra crispness.</td></tr>
+                    <tr><td>Origin &amp; Facility</td><td>House#230 Street#3 Sector#4 KDA, Kohat, Pakistan</td></tr>
+                    <tr><td>Storage Instructions</td><td>Store in a cool, dry place away from direct sunlight. Keep the jar tightly closed after each use.</td></tr>
                   </tbody>
                 </table>
+
+                <div class="pdp-vitamins-box" style="margin-top:20px">
+                  <h4 style="margin:0 0 10px;color:#7a4c0c;font-weight:700;font-size:14.5px">Vitamins &amp; Minerals (${labelWeightTitle})</h4>
+                  <div class="pdp-vitamins-grid">
+                    ${(nut.vitamins || []).map(v => `
+                      <div class="pdp-vit-row">
+                        <span class="pdp-vit-name">${esc(v.name)}</span>
+                        <strong class="pdp-vit-val">${esc(v.amount)}</strong>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
               </div>
+
               <div class="pdp-specs-col">
-                <h3 class="pdp-tab-heading">Nutrition Facts (per 100g)</h3>
+                <h3 class="pdp-tab-heading">Nutrition Facts (Approx. ${labelWeightTitle})</h3>
                 <table class="tbl pdp-specs-tbl">
                   <tbody>
-                    ${(window.NUTRITION_FACTS || []).map(r => `<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td></tr>`).join("")}
+                    <tr><td><strong>Energy (Calories)</strong></td><td><strong>${nut.energy}</strong></td></tr>
+                    <tr><td><strong>Protein</strong></td><td><strong>${nut.protein}</strong></td></tr>
+                    <tr><td><strong>Total Fat</strong></td><td><strong>${nut.totalFat}</strong></td></tr>
+                    <tr style="background:#faf7f0"><td>&nbsp;&nbsp;• Saturated Fat</td><td>${nut.saturatedFat}</td></tr>
+                    <tr style="background:#faf7f0"><td>&nbsp;&nbsp;• Unsaturated Fat</td><td>${nut.unsaturatedFat}</td></tr>
+                    <tr><td><strong>Carbohydrates</strong></td><td><strong>${nut.carbohydrates}</strong></td></tr>
+                    <tr style="background:#faf7f0"><td>&nbsp;&nbsp;• Dietary Fiber</td><td>${nut.dietaryFiber}</td></tr>
+                    <tr style="background:#faf7f0"><td>&nbsp;&nbsp;• Total Sugars</td><td>${nut.totalSugars}</td></tr>
+                    <tr><td><strong>Sodium</strong></td><td><strong>${nut.sodium}</strong></td></tr>
                   </tbody>
                 </table>
+                <p style="font-size:12px;color:#786550;margin-top:10px;line-height:1.5">
+                  * Nutritional values are calibrated per jar weight (${esc(p.weight || p.netWeight)}) matching the official product label.
+                </p>
               </div>
             </div>
           </div>

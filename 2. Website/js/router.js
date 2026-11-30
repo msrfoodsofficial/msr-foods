@@ -540,37 +540,25 @@ views.product = (slug) => {
                 `}
               </div>
               ${!isOutOfStock ? `
-                <div class="pdp-countdown-card" id="pdpCountdown" data-end="${esc(cdTarget)}" role="timer" aria-live="polite">
-                  <div class="pdp-cd-header">
-                    <span class="pdp-cd-icon" aria-hidden="true">⚡</span>
-                    <span class="pdp-cd-title">${esc(promoTitle)} · Ends In:</span>
-                    <span class="pdp-cd-badge">${esc(promoBadge)}</span>
-                  </div>
-
-                  <div class="pdp-cd-grid">
-                    <div class="pdp-cd-item">
-                      <span class="pdp-cd-num" id="cd-days">00</span>
-                      <span class="pdp-cd-lbl">Days</span>
+                <div class="pdp-launch-bar" id="pdpCountdown" data-end="${esc(cdTarget)}" role="timer" aria-live="polite">
+                  <div class="pdp-lb-top">
+                    <div class="pdp-lb-label">
+                      <span class="pdp-lb-dot"></span>
+                      <strong>Launch Offer (20% OFF)</strong>
+                      <span class="pdp-lb-ends">ends in:</span>
                     </div>
-                    <span class="pdp-cd-sep">:</span>
-                    <div class="pdp-cd-item">
-                      <span class="pdp-cd-num" id="cd-hours">00</span>
-                      <span class="pdp-cd-lbl">Hours</span>
-                    </div>
-                    <span class="pdp-cd-sep">:</span>
-                    <div class="pdp-cd-item">
-                      <span class="pdp-cd-num" id="cd-mins">00</span>
-                      <span class="pdp-cd-lbl">Minutes</span>
-                    </div>
-                    <span class="pdp-cd-sep">:</span>
-                    <div class="pdp-cd-item">
-                      <span class="pdp-cd-num" id="cd-secs">00</span>
-                      <span class="pdp-cd-lbl">Seconds</span>
+                    <div class="pdp-lb-timer">
+                      <div class="pdp-lb-unit"><b id="cd-days">00</b><span>d</span></div>
+                      <span class="pdp-lb-sep">:</span>
+                      <div class="pdp-lb-unit"><b id="cd-hours">00</b><span>h</span></div>
+                      <span class="pdp-lb-sep">:</span>
+                      <div class="pdp-lb-unit"><b id="cd-mins">00</b><span>m</span></div>
+                      <span class="pdp-lb-sep">:</span>
+                      <div class="pdp-lb-unit"><b id="cd-secs">00</b><span>s</span></div>
                     </div>
                   </div>
-
-                  <div class="pdp-cd-footer">
-                    <span>🎟️ Auto-applied at checkout with code <strong>${esc(promoCode)}</strong> · Save <strong>${promoSavings}</strong> per jar</span>
+                  <div class="pdp-lb-sub">
+                    🎟️ Code <b>${esc(promoCode)}</b> auto-applied at checkout · Save <b>${promoSavings}</b>
                   </div>
                 </div>
               ` : ""}

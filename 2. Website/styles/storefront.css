@@ -2612,23 +2612,30 @@ select:-webkit-autofill:focus {
 .sizes a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 22px;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
   border-radius: var(--r-full);
-  border: 1.5px solid rgba(27, 21, 12, 0.28);
-  font-weight: 600;
-  background: #fff;
-  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  border: 1.5px solid #d6c5aa;
+  font-weight: 700;
+  font-size: 14px;
+  color: #14100a;
+  background: #ffffff;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
 .sizes a:hover {
-  border-color: var(--gold-lo);
+  border-color: #d6a736;
+  background: #fdfaf4;
+  color: #854d0e;
 }
 
 .sizes a.on {
-  background: var(--black);
-  color: var(--gold-hi);
-  border-color: var(--black);
+  background: #14100a;
+  color: #f7de8f;
+  border-color: #14100a;
+  box-shadow: 0 2px 8px rgba(20, 16, 10, 0.16);
 }
 
 .soon {
@@ -3996,6 +4003,7 @@ select:-webkit-autofill:focus {
     opacity: 0;
     transform: translateY(4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -4568,4 +4576,43 @@ select:-webkit-autofill:focus {
 .nav-drop-all-link:hover {
   color: #14100a !important;
   background: #fdf6ea !important;
+}
+
+
+/* Vitamins & Minerals Grid matching physical jar label */
+.pdp-vitamins-box {
+  background: #fdfaf4;
+  border: 1.5px solid #ecd8b8;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.pdp-vitamins-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+
+.pdp-vit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e8dec8;
+  font-size: 13px;
+}
+
+.pdp-vit-name {
+  color: #5c4832;
+}
+
+.pdp-vit-val {
+  color: #14100a;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .pdp-vitamins-grid {
+    grid-template-columns: 1fr;
+  }
 }

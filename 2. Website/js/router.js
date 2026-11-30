@@ -764,6 +764,22 @@ views.product = (slug) => {
   const promo = (!isOutOfStock && typeof getBestPromoForProduct === "function") ? getBestPromoForProduct(p) : null;
   const cdTarget = (promo && promo.coupon && promo.coupon.expiresAt) || (window.BRAND_CONFIG && window.BRAND_CONFIG.launchOffer && window.BRAND_CONFIG.launchOffer.endDate) || "2026-11-30";
 
+  // 3 Primary Jar Sizes in requested order: 500g, 1KG, 250g
+  const sizeKeys = [
+    { key: "500g", label: "500g", id: "msr-500", slug: "honey-nut-mix-500g" },
+    { key: "1kg", label: "1KG", id: "msr-1kg", slug: "honey-nut-mix-1kg" },
+    { key: "250g", label: "250g", id: "msr-250", slug: "honey-nut-mix-250g" }
+  ];
+  const sizeOptions = sizeKeys.map(sk => {
+    const found = allProds.find(x => x.id === sk.id || (x.weight && x.weight.toLowerCase() === sk.key.toLowerCase()));
+    return {
+      label: sk.label,
+      slug: (found && found.slug) ? found.slug : sk.slug,
+      id: (found && found.id) ? found.id : sk.id,
+      isActive: p.id === sk.id || (p.weight && p.weight.toLowerCase() === sk.key.toLowerCase())
+    };
+  });
+
   return {
     title: `${p.name} (${p.weight}) | ${window.BRAND_CONFIG.brand.name}`,
     html: `
@@ -827,6 +843,15 @@ views.product = (slug) => {
                 </div>
               ` : ""}
               
+              <div class="sizes" aria-label="Select Product Size" style="margin:16px 0 14px">
+                <span style="font-weight:700;color:#14100a;font-size:14px;margin-right:6px">Size:</span>
+                ${sizeOptions.map(opt => `
+                  <a href="#/product/${opt.slug}" class="${opt.isActive ? "on" : ""}" aria-label="Select ${opt.label} size">
+                    ${opt.label}
+                  </a>
+                `).join("")}
+              </div>
+
               ${buy ? `
                 <div class="buy-row" style="margin-top:16px;margin-bottom:12px">
                   ${qtyCtl(qid, 1)}

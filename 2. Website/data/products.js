@@ -52,7 +52,7 @@ const PRODUCTS = [
     badge: "Best Value",
     maxQty: 20,
     img: {
-      front: "assets/images/products/front.webp",
+      front: "assets/images/products/1kg.webp",
       back: "assets/images/products/back.webp",
       pair: "assets/images/products/pair.webp"
     },
@@ -79,7 +79,7 @@ const PRODUCTS = [
     badge: "✨ New Starter Size",
     maxQty: 20,
     img: {
-      front: "assets/images/products/front.webp",
+      front: "assets/images/products/250g.webp",
       back: "assets/images/products/back.webp",
       pair: "assets/images/products/pair.webp"
     },
@@ -206,9 +206,9 @@ const NUTRITION_FACTS = [
 
 const FAQS = [
   ["Is the honey 100% pure?", "Yes. We source unadulterated, pure natural honey with zero added refined sugars, corn syrups, or artificial preservatives."],
-  ["How should I store the jar once opened?", "Keep in a cool, dry pantry away from direct sunlight. You may refrigerate it after opening for an extra-crisp nut texture."],
-  ["How long does delivery take in Pakistan?", "Orders across major cities (Lahore, Karachi, Islamabad, Rawalpindi, Peshawar) arrive in 3–5 working days."],
-  ["What payment options do you support?", "We currently support Cash on Delivery (COD) nationwide across Pakistan. Keep the exact cash amount ready for the delivery rider."]
+  ["How should I store the jar once opened?", "Keep in a cool, dry pantry away from direct sunlight. Keep the jar tightly closed after each use as stated on our label."],
+  ["How long does delivery take in Pakistan?", "Orders across major cities (Lahore, Karachi, Islamabad, Rawalpindi, Peshawar) arrive in 3–5 working days (1–2 days in Kohat with FREE local delivery)."],
+  ["What payment options do you support?", "We primarily offer Cash on Delivery (COD) nationwide across Pakistan. We also support online payments / direct bank transfers on request — contact our WhatsApp support at +92 315 9935600 after placing your order. For COD, please keep the exact cash amount ready for the delivery rider."]
 ];
 
 if (typeof window !== "undefined") {

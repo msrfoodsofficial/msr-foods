@@ -78,7 +78,9 @@ function renderTopPromoTicker() {
     : [];
   const c = activeList.find(x => x.autoApply) || activeList[0] || null;
 
-  if (!c) {
+  const customText = window.BRAND_CONFIG?.announcementText || window.STORE_SETTINGS?.announcement_text || "";
+
+  if (!c && !customText) {
     if (bar) bar.remove();
     return;
   }
@@ -92,24 +94,37 @@ function renderTopPromoTicker() {
     hdr.parentNode.insertBefore(bar, hdr);
   }
 
-  const discLabel = c.type === "percent"
-    ? `${c.value}% Off`
-    : (c.type === "fixed" ? `${money(c.value)} Off` : "Free Delivery");
-  const expTxt = (c.expiresAt && typeof formatCouponExpiry === "function") ? formatCouponExpiry(c.expiresAt) : "";
-  const segHtml = `
-    <span class="promo-ticker-seg">
-      <b>${esc(c.title || "Special Offer")}</b>
+  let segInner = "";
+  let copyCode = c ? c.code : "";
+
+  if (customText) {
+    segInner = `<span>${esc(customText)}</span>`;
+  } else {
+    const discLabel = c.type === "percent"
+      ? `${c.value}% OFF`
+      : (c.type === "fixed" ? `${money(c.value)} OFF` : "FREE DELIVERY");
+    segInner = `
+      <b>${esc(c.title || "New Launch Offer")}</b>
       <span class="promo-dot">·</span>
-      <span>${discLabel} ${c.autoApply ? "Auto-Applied at Checkout" : ""}</span>
+      <span>${discLabel}</span>
       <span class="promo-dot">·</span>
       <span class="promo-code-inline">${esc(c.code)}</span>
-      ${expTxt ? `<span class="promo-dot">·</span><span>Valid through ${esc(expTxt)}</span>` : ""}
-    </span>
+      <span class="promo-dot">·</span>
+      <span>Nationwide Delivery · FREE in Kohat</span>
+    `;
+  }
+
+  const segHtml = `
+    <span class="promo-ticker-seg">${segInner}</span>
     <span class="promo-sep" aria-hidden="true">◆</span>
   `;
 
+  const clickAttr = copyCode
+    ? `title="Click to copy code ${esc(copyCode)}" onclick="navigator.clipboard && navigator.clipboard.writeText('${esc(copyCode)}'); toast('Promo code ${esc(copyCode)} copied!');"`
+    : "";
+
   bar.innerHTML = `
-    <div class="promo-ticker-track" title="Click to copy code ${esc(c.code)}" onclick="navigator.clipboard && navigator.clipboard.writeText('${esc(c.code)}'); toast('Promo code ${esc(c.code)} copied!');">
+    <div class="promo-ticker-track" ${clickAttr}>
       <div class="promo-ticker-group">${segHtml}${segHtml}${segHtml}${segHtml}</div>
       <div class="promo-ticker-group" aria-hidden="true">${segHtml}${segHtml}${segHtml}${segHtml}</div>
     </div>
@@ -136,11 +151,62 @@ function shell() {
     ? `<img src="${L.src}" alt="${L.alt}" width="${L.width || 116}" height="${L.height || 64}" fetchpriority="high" decoding="sync">`
     : `<span class="logo-txt">${L.textFallback || B.name}</span>`;
 
+  // Render Shop Dropdown Menu Items
+  const prods = window.PRODUCTS || [];
+  const shopDropItemsHtml = prods.map(p => {
+    const isPack = p.id === "msr-pack3";
+    const badgeText = isPack
+      ? "Luxury Gift Box"
+      : (p.weight === "500g" ? "Most Popular" : (p.weight === "1kg" ? "Best Value" : "Starter Jar"));
+    return `
+      <a href="#/product/${p.slug}" class="nav-drop-item">
+        <div class="nav-drop-thumb">
+          <img src="${p.image}" alt="${esc(p.name)} ${p.weight}" loading="lazy">
+        </div>
+        <div class="nav-drop-info">
+          <div class="nav-drop-title-row">
+            <span class="nav-drop-title">${esc(p.name)} (${p.weight})</span>
+            <span class="nav-drop-badge">${badgeText}</span>
+          </div>
+          <div class="nav-drop-price-row">
+            <span class="nav-drop-price">${money(p.price)}</span>
+            ${p.origPrice ? `<span class="nav-drop-orig">${money(p.origPrice)}</span>` : ""}
+          </div>
+        </div>
+      </a>
+    `;
+  }).join("");
+
+  const shopNavHtml = `
+    <div class="nav-drop-wrap">
+      <a href="#/shop" data-nav="shop" class="nav-drop-btn">
+        Shop
+        <svg class="nav-drop-arrow" viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+      </a>
+      <div class="nav-drop-menu" role="menu">
+        <div class="nav-drop-header">
+          <span class="nav-drop-eyebrow">Our Honey Nut Mix Collection</span>
+          <span class="nav-drop-sub">100% Raw Sidr Honey & Fresh Whole Nuts</span>
+        </div>
+        <div class="nav-drop-items">
+          ${shopDropItemsHtml}
+        </div>
+        <div class="nav-drop-footer">
+          <a href="#/shop" class="nav-drop-all-link">View Full Collection & Sizes &rarr;</a>
+        </div>
+      </div>
+    </div>
+  `;
+
   $("#hdr").innerHTML = `
     <div class="wrap hdr-in">
       <a class="logo" href="#/" aria-label="${B.name} Home">${logoHtml}</a>
       <nav class="nav" aria-label="Main Navigation">
-        ${nav.map(n => `<a href="${n[2]}" data-nav="${n[0]}">${n[1]}</a>`).join("")}
+        <a href="#/" data-nav="home">Home</a>
+        ${shopNavHtml}
+        <a href="#/track" data-nav="track">Track Order</a>
+        <a href="#/about" data-nav="about">About Us</a>
+        <a href="#/contact" data-nav="contact">Contact</a>
       </nav>
       <div class="hdr-r">
         <button class="ic" data-act="search" aria-label="Search">${ICON.search}</button>
@@ -539,8 +605,9 @@ function route() {
   }
 
   // Highlight active navigation links
-  $$(".nav a, .menu-links a").forEach(a => {
-    a.classList.toggle("on", a.getAttribute("href") === location.hash || (location.hash === "" && a.dataset.nav === "home") || (location.hash.startsWith("#/blog") && a.dataset.nav === "blog"));
+  $$(".nav a:not(.nav-drop-menu a), .menu-links a").forEach(a => {
+    const isShop = (location.hash === "#/shop" || location.hash.startsWith("#/product")) && a.dataset.nav === "shop";
+    a.classList.toggle("on", isShop || a.getAttribute("href") === location.hash || (location.hash === "" && a.dataset.nav === "home") || (location.hash.startsWith("#/blog") && a.dataset.nav === "blog"));
   });
 
   window.scrollTo({ top: 0, behavior: "instant" });

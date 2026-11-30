@@ -160,7 +160,6 @@ function secWelcome() {
 function renderStorePromoStrip() {
   const c = getPrimaryBannerCoupon();
   if (!c) return "";
-  const expTxt = (c.expiresAt && typeof formatCouponExpiry === "function") ? formatCouponExpiry(c.expiresAt) : "";
   return `
     <div class="store-promo-strip">
       <div class="store-promo-left">
@@ -168,14 +167,12 @@ function renderStorePromoStrip() {
         <div>
           <b style="color:#f7de8f;font-size:14px">${esc(c.title)} · ${formatCouponDiscountLabel(c)}</b>
           <div style="font-size:12.5px;color:#d9ccaa">
-            ${c.autoApply ? "Automatically applied at checkout!" : `Use code <b>${esc(c.code)}</b> at checkout`}
-            ${c.description ? ` — ${esc(c.description)}` : ""}
-            ${expTxt ? ` · Valid till <b>${expTxt}</b>` : ""}
+            ${c.description || `Special discount on all raw honey & dry fruit blends · Nationwide Delivery`}
           </div>
         </div>
       </div>
       <button type="button" class="btn btn-gold btn-sm" style="white-space:nowrap" onclick="navigator.clipboard && navigator.clipboard.writeText('${esc(c.code)}'); toast('Promo code ${esc(c.code)} copied!');">
-        ${c.autoApply ? "Auto-Applied ✓" : `Copy Code: ${esc(c.code)}`}
+        Copy Code: ${esc(c.code)}
       </button>
     </div>
   `;
@@ -473,10 +470,10 @@ views.shop = () => {
 
 views.products = views.shop;
 
-function renderPdpTrustGrid(D) {
+function renderPdpTrustStrip(D) {
   const feeText = (D && D.fee) ? money(D.fee) : "PKR 200";
   return `
-    <div class="pdp-trust-grid">
+    <div class="pdp-trust-strip">
       <div class="pdp-trust-card">
         <div class="pdp-trust-icon">${ICON.truck}</div>
         <div class="pdp-trust-text">
@@ -488,14 +485,14 @@ function renderPdpTrustGrid(D) {
         <div class="pdp-trust-icon">${ICON.shield}</div>
         <div class="pdp-trust-text">
           <strong>Double Freshness Seal</strong>
-          <span>Airtight seal locks natural aroma &amp; crunch</span>
+          <span>Airtight induction seal locks natural aroma &amp; crunch</span>
         </div>
       </div>
       <div class="pdp-trust-card">
         <div class="pdp-trust-icon">${ICON.bag}</div>
         <div class="pdp-trust-text">
           <strong>Payment Methods</strong>
-          <span>Cash on Delivery (COD) nationwide</span>
+          <span>Cash on Delivery (COD) · Online transfer on request</span>
         </div>
       </div>
     </div>
@@ -504,26 +501,30 @@ function renderPdpTrustGrid(D) {
 
 function renderPdpCrossSell(currentProduct, allProducts) {
   if (!allProducts || allProducts.length <= 1) return "";
-  const otherProducts = allProducts.filter(item => item.id !== currentProduct.id);
+  const otherProducts = allProducts.filter(item => {
+    if (!item) return false;
+    if (currentProduct.id && item.id === currentProduct.id) return false;
+    if (currentProduct.slug && item.slug === currentProduct.slug) return false;
+    if (currentProduct.weight && item.weight === currentProduct.weight) return false;
+    return true;
+  });
   if (!otherProducts.length) return "";
 
   const getPitch = (item, curr) => {
-    if (item.id === "msr-bundle-3") {
-      return "🎁 Pack of 3 / Luxury Gift Box: All 3 sizes (250g, 500g & 1kg) in premium gift packaging with special double discount!";
+    if (item.id === "msr-bundle-3" || (item.weight && item.weight.includes("Pack of 3"))) {
+      return "🎁 Luxury Gift Box: All 3 sizes (250g + 500g + 1kg) in premium gift box with special double discount!";
     }
-    if (curr.id === "msr-500") {
-      if (item.id === "msr-1kg") return "Family Value Pack: Add just PKR 1,440 to double your volume! Lowest cost per gram.";
-      if (item.id === "msr-250") return "Trial &amp; Travel Pack: Perfect compact jar for desk snacking or first trial.";
-    } else if (curr.id === "msr-1kg") {
-      if (item.id === "msr-500") return "Everyday Pantry Bestseller: Standard jar for daily use.";
-      if (item.id === "msr-250") return "Starter &amp; Travel Jar: Ultra-portable compact jar for on-the-go nourishment.";
-    } else if (curr.id === "msr-250") {
-      if (item.id === "msr-500") return "Most Popular Standard Jar: Double your jar volume with our classic customer favorite!";
-      if (item.id === "msr-1kg") return "Maximum Savings: 4x the volume at our lowest price per gram for the whole family.";
-    } else if (curr.id === "msr-bundle-3") {
-      if (item.id === "msr-500") return "Looking for a single jar? The 500g everyday jar is our #1 best seller.";
-      if (item.id === "msr-1kg") return "Prefer just the big jar? Get the 1kg family pack for daily routine.";
-      if (item.id === "msr-250") return "Looking for a smaller jar? The 250g trial jar is perfect for desk snacking.";
+    const currW = String(curr.weight || curr.id || "").toLowerCase();
+    const itemW = String(item.weight || item.id || "").toLowerCase();
+    if (currW.includes("500")) {
+      if (itemW.includes("1kg") || itemW.includes("1000")) return "Family Value Pack: Double your volume for just PKR 1,440 more! Lowest cost per gram.";
+      if (itemW.includes("250")) return "Trial &amp; Travel Pack: Compact jar for office desk or first trial.";
+    } else if (currW.includes("1kg") || currW.includes("1000")) {
+      if (itemW.includes("500")) return "Everyday Pantry Bestseller: Standard jar for daily snacking.";
+      if (itemW.includes("250")) return "Starter &amp; Travel Jar: Ultra-portable compact jar for on-the-go nourishment.";
+    } else if (currW.includes("250")) {
+      if (itemW.includes("500")) return "Most Popular Standard Jar: Double your jar volume with our classic customer favorite!";
+      if (itemW.includes("1kg") || itemW.includes("1000")) return "Maximum Savings: 4x the volume at our lowest price per gram for the whole family.";
     }
     return item.subtitle || item.shortDesc || "Pure natural honey &amp; dry fruit blend.";
   };
@@ -531,7 +532,7 @@ function renderPdpCrossSell(currentProduct, allProducts) {
   return `
     <div class="pdp-cross-sell-section">
       <div class="pdp-cs-header">
-        <span class="pdp-cs-eyebrow">Explore Other Sizes &amp; Gift Packs</span>
+        <span class="pdp-cs-eyebrow">Explore Other Sizes &amp; Luxury Packs</span>
         <h3 class="pdp-cs-title">Customers Also Purchase</h3>
         <p class="pdp-cs-sub">Each jar is crafted with the exact same 100% natural formula in distinct convenient sizes.</p>
       </div>
@@ -549,14 +550,12 @@ function renderPdpCrossSell(currentProduct, allProducts) {
                 <a href="#/product/${item.slug}" class="pdp-cs-img-wrap" aria-label="${esc(item.title)}">
                   <img src="${thumbSrc}" alt="${esc(item.title)}" loading="lazy" decoding="async">
                 </a>
-                <div class="pdp-cs-meta">
-                  <span class="pdp-cs-badge">${esc(item.badge || item.weight)}</span>
-                  <h4 class="pdp-cs-name"><a href="#/product/${item.slug}">${esc(item.title)}</a></h4>
-                  <div class="pdp-cs-pricing">
-                    <span class="pdp-cs-price">${money(displayPrice)}</span>
-                    ${origPrice ? `<span class="pdp-cs-orig">${money(origPrice)}</span>` : ""}
-                    ${itemPromo ? `<span class="pdp-cs-save">Save ${money(itemPromo.savings)}</span>` : ""}
-                  </div>
+                <span class="pdp-cs-badge">${esc(item.badge || item.weight)}</span>
+                <h4 class="pdp-cs-name"><a href="#/product/${item.slug}">${esc(item.title)}</a></h4>
+                <div class="pdp-cs-pricing">
+                  <span class="pdp-cs-price">${money(displayPrice)}</span>
+                  ${origPrice ? `<span class="pdp-cs-orig">${money(origPrice)}</span>` : ""}
+                  ${itemPromo ? `<span class="pdp-cs-save">Save ${money(itemPromo.savings)}</span>` : ""}
                 </div>
               </div>
               <p class="pdp-cs-pitch">${pitch}</p>
@@ -592,7 +591,7 @@ function renderPdpTabs(p) {
         vitamins: []
       };
 
-  const labelWeightTitle = (p.id === "msr-bundle-3")
+  const labelWeightTitle = (p.id === "msr-bundle-3" || (p.weight && p.weight.includes("Pack of 3")))
     ? "Per Pack of 3 (1.75kg Total)"
     : `Per ${p.weight || "500g"} Jar`;
 
@@ -764,8 +763,6 @@ views.product = (slug) => {
   const imgSrc = gallery[0];
   const promo = (!isOutOfStock && typeof getBestPromoForProduct === "function") ? getBestPromoForProduct(p) : null;
   const cdTarget = (promo && promo.coupon && promo.coupon.expiresAt) || (window.BRAND_CONFIG && window.BRAND_CONFIG.launchOffer && window.BRAND_CONFIG.launchOffer.endDate) || "2026-11-30";
-  const promoCode = (promo && promo.coupon && promo.coupon.code) || "NEWLAUNCH";
-  const promoSavings = (promo && promo.savings) ? money(promo.savings) : (p && p.price ? money(Math.round(p.price * 0.2)) : "PKR 400");
 
   return {
     title: `${p.name} (${p.weight}) | ${window.BRAND_CONFIG.brand.name}`,
@@ -827,15 +824,11 @@ views.product = (slug) => {
                       <div class="pdp-lb-unit"><b id="cd-secs">00</b><span>s</span></div>
                     </div>
                   </div>
-                  <div class="pdp-lb-sub">
-                    🎟️ Code <b>${esc(promoCode)}</b> auto-applied at checkout · Save <b>${promoSavings}</b>
-                  </div>
                 </div>
               ` : ""}
-              <p class="ing-line" style="color:#7a4c0c;font-weight:600;font-size:14.5px;margin-bottom:14px">Contains: Pure Honey, Almonds, Walnuts, Cashews, Pistachios &amp; Peanuts.</p>
               
               ${buy ? `
-                <div class="buy-row" style="margin-top:12px;margin-bottom:18px">
+                <div class="buy-row" style="margin-top:16px;margin-bottom:12px">
                   ${qtyCtl(qid, 1)}
                   <button class="btn btn-line btn-add-cart" data-act="add" data-q="${qid}" data-pid="${p.id}" title="Add to Cart" style="border:2px solid #14100a;color:#14100a;background:#ffffff;font-weight:700">
                     ${ICON.cart} Add to Cart
@@ -845,7 +838,7 @@ views.product = (slug) => {
                   </button>
                 </div>
               ` : `
-                <div class="oos-pdp-box" style="margin-top:16px;margin-bottom:20px;padding:20px 22px;border-radius:14px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.25)">
+                <div class="oos-pdp-box" style="margin-top:16px;margin-bottom:16px;padding:20px 22px;border-radius:14px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.25)">
                   <div style="display:flex;align-items:center;gap:8px;color:#ef4444;font-weight:700;font-size:15px;margin-bottom:8px">
                     <span style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block"></span>
                     Currently Out of Stock
@@ -864,14 +857,22 @@ views.product = (slug) => {
                 </div>
               `}
 
-              ${renderPdpTrustGrid(D)}
+              <div class="pdp-micro-reassurance">
+                <span>⚡ Dispatched within 24h</span>
+                <span class="pdp-mr-sep">•</span>
+                <span>🛡️ Double Hygiene Seal</span>
+                <span class="pdp-mr-sep">•</span>
+                <span>💵 Cash on Delivery</span>
+              </div>
 
               <p class="pdp-desc" style="margin-top:18px;color:#2e261d;line-height:1.8;font-size:15px">${p.shortDesc || p.fullDesc}</p>
-              ${p.note ? `<p class="soon" style="margin-top:14px">${p.note}</p>` : ""}
-
-              ${renderPdpCrossSell(p, allProds)}
+              ${p.note ? `<p class="soon" style="margin-top:12px">${p.note}</p>` : ""}
             </div>
           </div>
+
+          ${renderPdpTrustStrip(D)}
+
+          ${renderPdpCrossSell(p, allProds)}
 
           ${renderPdpTabs(p)}
 

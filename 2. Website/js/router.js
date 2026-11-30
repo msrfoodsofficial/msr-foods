@@ -824,20 +824,32 @@ views.product = (slug) => {
               </div>
               ${!isOutOfStock ? `
                 <div class="pdp-launch-bar" id="pdpCountdown" data-end="${esc(cdTarget)}" role="timer" aria-live="polite">
-                  <div class="pdp-lb-top">
-                    <div class="pdp-lb-label">
+                  <div class="pdp-lb-head">
+                    <div class="pdp-lb-badge">
                       <span class="pdp-lb-dot"></span>
                       <strong>Launch Offer (20% OFF)</strong>
-                      <span class="pdp-lb-ends">ends in:</span>
                     </div>
-                    <div class="pdp-lb-timer">
-                      <div class="pdp-lb-unit"><b id="cd-days">00</b><span>d</span></div>
-                      <span class="pdp-lb-sep">:</span>
-                      <div class="pdp-lb-unit"><b id="cd-hours">00</b><span>h</span></div>
-                      <span class="pdp-lb-sep">:</span>
-                      <div class="pdp-lb-unit"><b id="cd-mins">00</b><span>m</span></div>
-                      <span class="pdp-lb-sep">:</span>
-                      <div class="pdp-lb-unit"><b id="cd-secs">00</b><span>s</span></div>
+                    <span class="pdp-lb-urgency">⚡ Ends in:</span>
+                  </div>
+                  <div class="pdp-lb-timer-grid">
+                    <div class="pdp-lb-unit">
+                      <b id="cd-days">00</b>
+                      <span>Days</span>
+                    </div>
+                    <span class="pdp-lb-sep">:</span>
+                    <div class="pdp-lb-unit">
+                      <b id="cd-hours">00</b>
+                      <span>Hours</span>
+                    </div>
+                    <span class="pdp-lb-sep">:</span>
+                    <div class="pdp-lb-unit">
+                      <b id="cd-mins">00</b>
+                      <span>Mins</span>
+                    </div>
+                    <span class="pdp-lb-sep">:</span>
+                    <div class="pdp-lb-unit pdp-lb-unit-sec">
+                      <b id="cd-secs">00</b>
+                      <span>Secs</span>
                     </div>
                   </div>
                 </div>
@@ -905,7 +917,18 @@ views.product = (slug) => {
         </div>
       </section>
       <div class="mbar">
-        <div><b>${money(p.price)}</b><small>${p.netWeight} · Delivery ${money(D.fee)} (FREE in Kohat)</small></div>
+        <div>
+          ${promo ? `
+            <div style="display:flex;align-items:baseline;gap:6px">
+              <b>${money(promo.promoPrice)}</b>
+              <small style="text-decoration:line-through;opacity:0.6;font-size:11px">${money(promo.originalPrice)}</small>
+            </div>
+            <small>${p.netWeight || p.weight} · FREE in Kohat</small>
+          ` : `
+            <b>${money(p.price)}</b>
+            <small>${p.netWeight || p.weight} · Delivery ${money(D.fee)} (FREE in Kohat)</small>
+          `}
+        </div>
         ${buy ? `
           <button class="btn btn-gold btn-sm" data-act="add" data-q="${qid}" data-pid="${p.id}">
             Add to Cart

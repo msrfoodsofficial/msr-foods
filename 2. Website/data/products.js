@@ -88,6 +88,32 @@ const PRODUCTS = [
     packaging: "Compact airtight jar with tamper-proof seal",
     shelfLife: "12 months from packing date",
     note: "✨ New arrival: perfect personal trial size for healthy desk or gym snacking."
+  },
+  {
+    id: "msr-bundle-3",
+    slug: "honey-nut-mix-pack-of-3",
+    group: "honey-nut-mix",
+    name: "MSR Honey Nut Mix",
+    title: "HONEY NUT MIX (Pack of 3 — Luxury Gift Box)",
+    subtitle: "All 3 Signature Sizes (250g, 500g & 1kg) in Premium Gift Packaging",
+    weight: "Pack of 3",
+    netWeight: "Pack of 3 (250g + 500g + 1kg)",
+    price: 6500,
+    comparePrice: 6997,
+    stock: 35,
+    featured: true,
+    badge: "🎁 Pack of 3 / Luxury Gift Box",
+    maxQty: 10,
+    img: {
+      front: "assets/images/products/pair.webp",
+      back: "assets/images/products/back.webp",
+      pair: "assets/images/products/pair.webp"
+    },
+    shortDesc: "Exclusive Pack of 3 Luxury Gift Box containing all 3 sizes: 250g, 500g, and 1kg in premium gift packaging with special double discount.",
+    fullDesc: "Experience the complete MSR Natural Foods collection in our exclusive Pack of 3 Luxury Gift Box. Contains all three signature jars: the 250g Starter Jar (perfect for desk and travel), the 500g Everyday Jar (pantry best-seller), and the 1kg Family Pack (maximum nutrition for the whole household) — beautifully presented in premium gift packaging with double freshness seals on every jar.",
+    packaging: "Premium Luxury Gift Box packaging with 3 individually sealed airtight jars",
+    shelfLife: "12 months from packing date",
+    note: "🎁 Special Pack of 3 / Gift Box: Includes 250g + 500g + 1kg in premium packaging with special double discount."
   }
 ];
 

@@ -141,16 +141,16 @@ function secWelcome() {
       <div class="wrap welcome">
         <div class="reveal">
           <span class="pill">Artisanal Excellence</span>
-          <h2 class="h2" style="margin-top:14px">Welcome to ${B.fullName || B.name || "MSR Natural Foods"}</h2>
+          <h2 class="h2" style="margin-top:14px">Welcome to MSR Natural Foods</h2>
           <div class="rule"></div>
-          <p class="lead">${B.fullName || B.name || "MSR Natural Foods"} was born out of a commitment to honest, pure food. We combine 100% natural, unadulterated honey with carefully sourced, crunchy dry fruits so that every spoon provides authentic nourishment.</p>
+          <p class="lead">MSR Natural Foods was born out of a commitment to honest, pure food. We combine 100% natural, unadulterated honey with carefully sourced, crunchy dry fruits so that every spoon provides authentic nourishment.</p>
           <p class="lead" style="margin-top:14px">Whether energizing your mornings, fueling your workouts, or enjoying a mindful late-afternoon snack, our blend delivers complete satisfaction without compromise.</p>
           <div class="sign">Handcrafted for quality & purity</div>
           <div><a class="link" href="#/about">Our Brand Story ${ICON.arrow}</a></div>
         </div>
         <figure class="panel-sand reveal" style="--d:.2s">
-          <img src="${welcomeImg}" alt="${esc(B.name)} Product Jar Display" loading="lazy" decoding="async" style="width:auto;height:auto;max-width:min(100%,660px);max-height:460px;object-fit:contain;display:block;margin:0 auto">
-          <figcaption>Available in 500g and 1kg family sizes.</figcaption>
+          <img src="${welcomeImg}" alt="MSR Natural Foods Product Jar Display" loading="lazy" decoding="async" style="width:auto;height:auto;max-width:min(100%,660px);max-height:460px;object-fit:contain;display:block;margin:0 auto">
+          <figcaption>Available in 250g, 500g, 1kg, and Pack of 3 Luxury Gift Box.</figcaption>
         </figure>
       </div>
     </section>
@@ -473,6 +473,239 @@ views.shop = () => {
 
 views.products = views.shop;
 
+function renderPdpTrustGrid(D) {
+  const feeText = (D && D.fee) ? money(D.fee) : "PKR 200";
+  return `
+    <div class="pdp-trust-grid">
+      <div class="pdp-trust-card">
+        <div class="pdp-trust-icon">${ICON.truck}</div>
+        <div class="pdp-trust-text">
+          <strong>Pakistan Delivery</strong>
+          <span>Flat ${feeText} · <b>FREE in Kohat</b> (3–5 working days)</span>
+        </div>
+      </div>
+      <div class="pdp-trust-card">
+        <div class="pdp-trust-icon">${ICON.shield}</div>
+        <div class="pdp-trust-text">
+          <strong>Double Freshness Seal</strong>
+          <span>Airtight seal locks natural aroma &amp; crunch</span>
+        </div>
+      </div>
+      <div class="pdp-trust-card">
+        <div class="pdp-trust-icon">${ICON.bag}</div>
+        <div class="pdp-trust-text">
+          <strong>Payment Methods</strong>
+          <span>Cash on Delivery (COD) nationwide</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPdpCrossSell(currentProduct, allProducts) {
+  if (!allProducts || allProducts.length <= 1) return "";
+  const otherProducts = allProducts.filter(item => item.id !== currentProduct.id);
+  if (!otherProducts.length) return "";
+
+  const getPitch = (item, curr) => {
+    if (item.id === "msr-bundle-3") {
+      return "🎁 Pack of 3 / Luxury Gift Box: All 3 sizes (250g, 500g & 1kg) in premium gift packaging with special double discount!";
+    }
+    if (curr.id === "msr-500") {
+      if (item.id === "msr-1kg") return "Family Value Pack: Add just PKR 1,440 to double your volume! Lowest cost per gram.";
+      if (item.id === "msr-250") return "Trial &amp; Travel Pack: Perfect compact jar for desk snacking or first trial.";
+    } else if (curr.id === "msr-1kg") {
+      if (item.id === "msr-500") return "Everyday Pantry Bestseller: Standard jar for daily use.";
+      if (item.id === "msr-250") return "Starter &amp; Travel Jar: Ultra-portable compact jar for on-the-go nourishment.";
+    } else if (curr.id === "msr-250") {
+      if (item.id === "msr-500") return "Most Popular Standard Jar: Double your jar volume with our classic customer favorite!";
+      if (item.id === "msr-1kg") return "Maximum Savings: 4x the volume at our lowest price per gram for the whole family.";
+    } else if (curr.id === "msr-bundle-3") {
+      if (item.id === "msr-500") return "Looking for a single jar? The 500g everyday jar is our #1 best seller.";
+      if (item.id === "msr-1kg") return "Prefer just the big jar? Get the 1kg family pack for daily routine.";
+      if (item.id === "msr-250") return "Looking for a smaller jar? The 250g trial jar is perfect for desk snacking.";
+    }
+    return item.subtitle || item.shortDesc || "Pure natural honey &amp; dry fruit blend.";
+  };
+
+  return `
+    <div class="pdp-cross-sell-section">
+      <div class="pdp-cs-header">
+        <span class="pdp-cs-eyebrow">Explore Other Sizes &amp; Gift Packs</span>
+        <h3 class="pdp-cs-title">Customers Also Purchase</h3>
+        <p class="pdp-cs-sub">Each jar is crafted with the exact same 100% natural formula in distinct convenient sizes.</p>
+      </div>
+      <div class="pdp-cs-grid">
+        ${otherProducts.map(item => {
+          const itemPromo = (typeof getBestPromoForProduct === "function") ? getBestPromoForProduct(item) : null;
+          const displayPrice = itemPromo ? itemPromo.promoPrice : item.price;
+          const origPrice = itemPromo ? itemPromo.originalPrice : item.comparePrice;
+          const pitch = getPitch(item, currentProduct);
+          const thumbSrc = (item.img && (item.img.front || item.img.pair)) || "assets/images/products/front.webp";
+
+          return `
+            <div class="pdp-cs-card">
+              <div class="pdp-cs-top">
+                <a href="#/product/${item.slug}" class="pdp-cs-img-wrap" aria-label="${esc(item.title)}">
+                  <img src="${thumbSrc}" alt="${esc(item.title)}" loading="lazy" decoding="async">
+                </a>
+                <div class="pdp-cs-meta">
+                  <span class="pdp-cs-badge">${esc(item.badge || item.weight)}</span>
+                  <h4 class="pdp-cs-name"><a href="#/product/${item.slug}">${esc(item.title)}</a></h4>
+                  <div class="pdp-cs-pricing">
+                    <span class="pdp-cs-price">${money(displayPrice)}</span>
+                    ${origPrice ? `<span class="pdp-cs-orig">${money(origPrice)}</span>` : ""}
+                    ${itemPromo ? `<span class="pdp-cs-save">Save ${money(itemPromo.savings)}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <p class="pdp-cs-pitch">${pitch}</p>
+              <div class="pdp-cs-actions">
+                <a href="#/product/${item.slug}" class="btn btn-sm btn-line pdp-cs-btn">
+                  View ${esc(item.weight || "Size")} &rarr;
+                </a>
+                <button type="button" class="btn btn-sm btn-gold pdp-cs-quick-add" data-act="add" data-pid="${item.id}" data-q="1" title="Quick Add to Cart">
+                  ${ICON.cart} Add
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderPdpTabs(p) {
+  return `
+    <div class="pdp-tabs-wrap">
+      <div class="pdp-tabs-nav" role="tablist" aria-label="Product Information">
+        <button type="button" class="pdp-tab-btn active" role="tab" aria-selected="true" data-tab="desc">
+          Detailed Description
+        </button>
+        <button type="button" class="pdp-tab-btn" role="tab" aria-selected="false" data-tab="ing">
+          Ingredients &amp; Allergens
+        </button>
+        <button type="button" class="pdp-tab-btn" role="tab" aria-selected="false" data-tab="specs">
+          Product Specifications &amp; Nutrition
+        </button>
+      </div>
+      <div class="pdp-tabs-content">
+        <div class="pdp-tab-pane active" id="pdp-tab-desc" role="tabpanel">
+          <div class="pdp-tab-prose">
+            <h3 class="pdp-tab-heading">Artisanal Honey &amp; Roasted Nut Craft</h3>
+            <p>${p.fullDesc}</p>
+            <p>Each jar is packed with whole California almonds, Kashmiri walnuts, creamy cashews, Iranian pistachios, and golden roasted peanuts bathed in 100% pure mountain honey. No water dilution, no sugar syrups, and no artificial thickeners.</p>
+            <div class="pdp-desc-highlights">
+              <div class="pdp-desc-feat">
+                <span class="pdp-desc-icon">🍯</span>
+                <div>
+                  <strong>100% Raw Mountain Honey</strong>
+                  <span>Natural unheated honey retaining vital enzymes and minerals.</span>
+                </div>
+              </div>
+              <div class="pdp-desc-feat">
+                <span class="pdp-desc-icon">🥜</span>
+                <div>
+                  <strong>Whole Premium Dry Fruits</strong>
+                  <span>Hand-sorted and gently batch-roasted for signature fresh crunch.</span>
+                </div>
+              </div>
+              <div class="pdp-desc-feat">
+                <span class="pdp-desc-icon">🛡️</span>
+                <div>
+                  <strong>Double Hygiene Seal</strong>
+                  <span>Induction sealed clear jar keeps oxygen out and seals nutrition in for 12 months.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pdp-tab-pane" id="pdp-tab-ing" role="tabpanel">
+          <div class="pdp-tab-prose">
+            <h3 class="pdp-tab-heading">100% Pure &amp; Wholesome Ingredients</h3>
+            <p>Every single ingredient in MSR Natural Foods is selected for purity, nutritional value, and authentic flavor profile:</p>
+            <div class="pdp-ingredients-grid">
+              ${(window.INGREDIENTS || []).map(ing => `
+                <div class="pdp-ing-pill">
+                  <span class="pdp-ing-check">✓</span>
+                  <div>
+                    <strong>${esc(ing.name)}</strong>
+                    <span>${esc(ing.desc)}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="pdp-allergen-card">
+              <div class="pdp-allergen-header">
+                <span class="pdp-allergen-alert">⚠️</span>
+                <strong>Allergen Advisory Notice</strong>
+              </div>
+              <p>Contains tree nuts (almonds, walnuts, cashews, pistachios) and peanuts. Packed in a facility that strictly handles whole dry fruits and raw natural honey.</p>
+            </div>
+            <div class="pdp-purity-guarantee">
+              <span class="pdp-purity-badge">100% Purity Guarantee</span>
+              <p>Gluten-Free · Dairy-Free · Zero Added Refined Sugar · Zero Corn Syrup · Zero Artificial Flavors or Preservatives.</p>
+            </div>
+          </div>
+        </div>
+        <div class="pdp-tab-pane" id="pdp-tab-specs" role="tabpanel">
+          <div class="pdp-tab-prose">
+            <div class="pdp-specs-grid">
+              <div class="pdp-specs-col">
+                <h3 class="pdp-tab-heading">Product Specifications</h3>
+                <table class="tbl pdp-specs-tbl">
+                  <tbody>
+                    <tr><td>Product Name</td><td>${esc(p.name)}</td></tr>
+                    <tr><td>Net Weight</td><td><strong>${esc(p.netWeight)}</strong></td></tr>
+                    <tr><td>Packaging</td><td>${esc(p.packaging)}</td></tr>
+                    <tr><td>Shelf Life</td><td>${esc(p.shelfLife)}</td></tr>
+                    <tr><td>Country of Origin</td><td>Pakistan</td></tr>
+                    <tr><td>Storage Instructions</td><td>Store in a cool, dry place away from direct sunlight. Refrigerate after opening for extra crispness.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="pdp-specs-col">
+                <h3 class="pdp-tab-heading">Nutrition Facts (per 100g)</h3>
+                <table class="tbl pdp-specs-tbl">
+                  <tbody>
+                    ${(window.NUTRITION_FACTS || []).map(r => `<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td></tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPdpFaq() {
+  return `
+    <div class="pdp-faq-section">
+      <div class="pdp-faq-header">
+        <span class="pill pdp-faq-pill">Common Questions</span>
+        <h3 class="h2 pdp-faq-title">Frequently Asked Questions</h3>
+        <p class="pdp-faq-sub">Find quick answers to common questions about our ingredients, delivery, and storage.</p>
+      </div>
+      <div class="pdp-faq-list">
+        ${(window.FAQS || []).map((f, idx) => `
+          <details class="pdp-faq-acc" ${idx === 0 ? "open" : ""}>
+            <summary class="pdp-faq-summary">
+              <span class="pdp-faq-q">${f[0]}</span>
+              <span class="pdp-faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="pdp-faq-body">
+              <p>${f[1]}</p>
+            </div>
+          </details>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
 views.product = (slug) => {
   const allProds = (typeof getProducts === "function") ? getProducts() : (window.PRODUCTS || []);
   const p = getPBySlug(slug) || allProds[0];
@@ -482,19 +715,13 @@ views.product = (slug) => {
   const qid = "q-pdp";
   const D = window.BRAND_CONFIG.delivery;
   const C = window.BRAND_CONFIG.contact;
-  const sameGroup = allProds.filter(x => x.group && x.group === p.group);
   const gallery = (typeof getProductGallery === "function")
     ? getProductGallery(p)
     : [(p.img && (p.img.front || p.img.pair)) || "assets/images/products/front.webp"];
   const imgSrc = gallery[0];
   const promo = (!isOutOfStock && typeof getBestPromoForProduct === "function") ? getBestPromoForProduct(p) : null;
-  const promoExp = (promo && promo.coupon && promo.coupon.expiresAt && typeof formatCouponExpiry === "function")
-    ? formatCouponExpiry(promo.coupon.expiresAt)
-    : "";
   const cdTarget = (promo && promo.coupon && promo.coupon.expiresAt) || (window.BRAND_CONFIG && window.BRAND_CONFIG.launchOffer && window.BRAND_CONFIG.launchOffer.endDate) || "2026-11-30";
-  const promoTitle = (promo && promo.coupon && promo.coupon.title) || "New Launch Offer";
   const promoCode = (promo && promo.coupon && promo.coupon.code) || "NEWLAUNCH";
-  const promoBadge = (promo && promo.badgeText) || "20% OFF";
   const promoSavings = (promo && promo.savings) ? money(promo.savings) : (p && p.price ? money(Math.round(p.price * 0.2)) : "PKR 400");
 
   return {
@@ -562,17 +789,10 @@ views.product = (slug) => {
                   </div>
                 </div>
               ` : ""}
-              <p class="ing-line" style="color:#7a4c0c;font-weight:600;font-size:14.5px;margin-bottom:18px">Contains: Pure Honey, Almonds, Walnuts, Cashews, Pistachios & Peanuts.</p>
-              ${sameGroup.length > 1 ? `
-                <div class="sizes">
-                  <span>Size:</span>
-                  ${sameGroup.map(g => `<a href="#/product/${g.slug}" class="${g.id === p.id ? "on" : ""}">${g.weight}</a>`).join("")}
-                </div>
-              ` : ""}
-              <p class="pdp-desc" style="margin-top:18px;color:#2e261d;line-height:1.8;font-size:15.5px">${p.fullDesc}</p>
-              ${p.note ? `<p class="soon" style="margin-top:18px">${p.note}</p>` : ""}
+              <p class="ing-line" style="color:#7a4c0c;font-weight:600;font-size:14.5px;margin-bottom:14px">Contains: Pure Honey, Almonds, Walnuts, Cashews, Pistachios &amp; Peanuts.</p>
+              
               ${buy ? `
-                <div class="buy-row" style="margin-top:24px">
+                <div class="buy-row" style="margin-top:12px;margin-bottom:18px">
                   ${qtyCtl(qid, 1)}
                   <button class="btn btn-line btn-add-cart" data-act="add" data-q="${qid}" data-pid="${p.id}" title="Add to Cart" style="border:2px solid #14100a;color:#14100a;background:#ffffff;font-weight:700">
                     ${ICON.cart} Add to Cart
@@ -582,7 +802,7 @@ views.product = (slug) => {
                   </button>
                 </div>
               ` : `
-                <div class="oos-pdp-box" style="margin-top:24px;padding:20px 22px;border-radius:14px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.25)">
+                <div class="oos-pdp-box" style="margin-top:16px;margin-bottom:20px;padding:20px 22px;border-radius:14px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.25)">
                   <div style="display:flex;align-items:center;gap:8px;color:#ef4444;font-weight:700;font-size:15px;margin-bottom:8px">
                     <span style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block"></span>
                     Currently Out of Stock
@@ -600,31 +820,19 @@ views.product = (slug) => {
                   </div>
                 </div>
               `}
-              <div class="info-box">
-                <div>${ICON.truck}<div><b>Pakistan Delivery: Flat ${money(D.fee)} (FREE in Kohat)</b><span>${D.area} · Estimated ${D.eta}</span></div></div>
-                <div>${ICON.shield}<div><b>Double Freshness Seal</b><span>${p.packaging}</span></div></div>
-                <div>${ICON.bag}<div><b>Payment Methods</b><span>Cash on Delivery (COD)</span></div></div>
-              </div>
+
+              ${renderPdpTrustGrid(D)}
+
+              <p class="pdp-desc" style="margin-top:18px;color:#2e261d;line-height:1.8;font-size:15px">${p.shortDesc || p.fullDesc}</p>
+              ${p.note ? `<p class="soon" style="margin-top:14px">${p.note}</p>` : ""}
+
+              ${renderPdpCrossSell(p, allProds)}
             </div>
           </div>
-          <div class="acc-wrap">
-            ${accordion("desc", "Detailed Description", `<p style="color:#2e261d;line-height:1.8">${p.fullDesc}</p><p style="color:#2e261d;line-height:1.8">Packed in a clear ${p.netWeight} jar so you can inspect the pristine dry fruit fusion with your own eyes.</p>`, true)}
-            ${accordion("ing", "Ingredients & Allergens", `<p style="color:#2e261d;line-height:1.8">100% Pure Natural Mountain Honey, Selected California Almonds, Kashmiri Walnuts, Roasted Cashews, Iranian Pistachios, Crunchy Peanuts.</p><p style="color:#2e261d;line-height:1.8"><b style="color:#14100a">Allergen Notice:</b> Contains tree nuts and peanuts.</p>`)}
-            ${accordion("info", "Product Specs & Nutrition", `
-              <table class="tbl">
-                <tr><td>Net Weight</td><td>${p.netWeight}</td></tr>
-                <tr><td>Packaging</td><td>${p.packaging}</td></tr>
-                <tr><td>Shelf Life</td><td>${p.shelfLife}</td></tr>
-              </table>
-              <h4 style="margin-top:18px;color:#7a4c0c;font-weight:700">Nutrition Facts (per 100g)</h4>
-              <table class="tbl">
-                ${(window.NUTRITION_FACTS || []).map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}
-              </table>
-            `)}
-            ${accordion("faq", "Frequently Asked Questions", `
-              ${(window.FAQS || []).map(f => `<div style="margin-bottom:14px"><b style="color:#14100a;font-weight:700;display:block;margin-bottom:4px">${f[0]}</b><p style="margin:0;color:#2e261d;line-height:1.7">${f[1]}</p></div>`).join("")}
-            `)}
-          </div>
+
+          ${renderPdpTabs(p)}
+
+          ${renderPdpFaq()}
         </div>
       </section>
       <div class="mbar">

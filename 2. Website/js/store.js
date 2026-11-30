@@ -932,6 +932,12 @@ function applyBrandSettings(data) {
 
   if (cfg.brand && typeof cfg.brand === "object") {
     window.BRAND_CONFIG.brand = Object.assign({}, window.BRAND_CONFIG.brand || {}, cfg.brand);
+    if (!window.BRAND_CONFIG.brand.name || window.BRAND_CONFIG.brand.name === "MSR Foods" || window.BRAND_CONFIG.brand.name === "MSR") {
+      window.BRAND_CONFIG.brand.name = "MSR Natural Foods";
+    }
+    if (!window.BRAND_CONFIG.brand.fullName || window.BRAND_CONFIG.brand.fullName === "MSR Foods") {
+      window.BRAND_CONFIG.brand.fullName = "MSR Natural Foods";
+    }
   }
   if (cfg.contact && typeof cfg.contact === "object") {
     window.BRAND_CONFIG.contact = Object.assign({}, window.BRAND_CONFIG.contact || {}, cfg.contact);

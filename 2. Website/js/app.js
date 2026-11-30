@@ -778,6 +778,24 @@ document.addEventListener("click", e => {
     return;
   }
 
+  // 7. PDP Information Tabs Switching
+  const tabBtn = e.target.closest(".pdp-tab-btn");
+  if (tabBtn) {
+    const tabKey = tabBtn.dataset.tab;
+    const wrap = tabBtn.closest(".pdp-tabs-wrap");
+    if (wrap && tabKey) {
+      wrap.querySelectorAll(".pdp-tab-btn").forEach(btn => {
+        const isActive = btn === tabBtn;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+      wrap.querySelectorAll(".pdp-tab-pane").forEach(pane => {
+        pane.classList.toggle("active", pane.id === `pdp-tab-${tabKey}`);
+      });
+    }
+    return;
+  }
+
   const actBtn = e.target.closest("[data-act]");
   if (!actBtn) {
     const pc = e.target.closest(".pc");

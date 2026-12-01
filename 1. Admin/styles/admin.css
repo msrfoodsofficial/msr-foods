@@ -1621,3 +1621,142 @@ html.admin-logged-in #adminAppContainer {
   padding-top: 16px;
   border-top: 1px solid var(--hair);
 }
+
+/* Searchable Province-Filtered City Dropdown (Admin Modals) */
+.admin-city-wrap {
+  position: relative;
+}
+
+.admin-city-search-box {
+  position: relative;
+  width: 100%;
+}
+
+.admin-city-search-box input {
+  padding-right: 40px !important;
+}
+
+.admin-city-toggle {
+  position: absolute !important;
+  right: 4px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  color: #d6a736 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  border-radius: 6px !important;
+  z-index: 2 !important;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-city-toggle:hover {
+  background: rgba(214, 167, 54, 0.14) !important;
+  color: #f7de8f !important;
+}
+
+.admin-city-wrap.open .admin-city-toggle svg {
+  transform: rotate(180deg);
+}
+
+.admin-city-toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.admin-city-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 235px;
+  overflow-y: auto;
+  background: #17120b;
+  border: 1.5px solid rgba(214, 167, 54, 0.55);
+  border-radius: 10px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+  z-index: 9999;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 167, 54, 0.45) #14100a;
+}
+
+.admin-city-menu-head {
+  position: sticky;
+  top: 0;
+  background: #1f180e;
+  color: #d6a736;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(214, 167, 54, 0.22);
+  z-index: 1;
+}
+
+.admin-city-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 0.14s ease;
+}
+
+.admin-city-item:last-child {
+  border-bottom: none;
+}
+
+.admin-city-item:hover,
+.admin-city-item.selected {
+  background: rgba(214, 167, 54, 0.16);
+}
+
+.admin-city-item-name {
+  color: #fffdf8;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.admin-city-item.selected .admin-city-item-name {
+  color: #f7de8f;
+}
+
+.admin-city-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-city-item-prov {
+  font-size: 11px;
+  color: #bdae8e;
+}
+
+.admin-city-item-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  white-space: nowrap;
+}
+
+.admin-city-empty {
+  padding: 12px 14px;
+  color: #bdae8e;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: center;
+}

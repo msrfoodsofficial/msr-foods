@@ -853,6 +853,206 @@ function sendCustomerWhatsAppMessage(orderId) {
   window.open(`https://wa.me/92${cleanPhone}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
+// =======================================================================
+// SHARED PROVINCE-FIRST & SEARCHABLE CITY DROPDOWN HELPERS (Add/Edit Order)
+// =======================================================================
+function _getAdminProvincesList() {
+  return (Array.isArray(window.PAKISTAN_PROVINCES) && window.PAKISTAN_PROVINCES.length)
+    ? window.PAKISTAN_PROVINCES
+    : [
+        "Khyber Pakhtunkhwa",
+        "Punjab",
+        "Sindh",
+        "Islamabad Capital Territory",
+        "Balochistan",
+        "Azad Jammu & Kashmir",
+        "Gilgit-Baltistan"
+      ];
+}
+
+function _normalizeAdminProvince(val) {
+  const s = String(val || "").trim();
+  if (!s) return "";
+  const low = s.toLowerCase();
+  if (low === "kpk" || low.includes("khyber")) return "Khyber Pakhtunkhwa";
+  if (low === "ict" || low.includes("islamabad")) return "Islamabad Capital Territory";
+  if (low === "ajk" || low.includes("azad")) return "Azad Jammu & Kashmir";
+  if (low === "gb" || low.includes("gilgit")) return "Gilgit-Baltistan";
+  if (low.includes("punjab")) return "Punjab";
+  if (low.includes("sindh")) return "Sindh";
+  if (low.includes("baloch")) return "Balochistan";
+  return s;
+}
+
+function _renderAdminProvinceCityFields(prefix = "mo", selectedProv = "", currentCity = "", showPlaceholder = true) {
+  const provs = _getAdminProvincesList().slice();
+  const normProv = _normalizeAdminProvince(selectedProv);
+  if (normProv && !provs.includes(normProv)) provs.unshift(normProv);
+
+  return `
+    <div class="f">
+      <label for="${prefix}CustProvince">Province <span class="req">*</span></label>
+      <select id="${prefix}CustProvince" onchange="handleAdminProvinceChange('${prefix}')" required>
+        ${showPlaceholder ? `<option value="" disabled ${!normProv ? "selected" : ""}>Select Province...</option>` : ""}
+        ${provs.map(p => `<option value="${esc(p)}" ${p === normProv ? "selected" : ""}>${esc(p)}</option>`).join("")}
+      </select>
+    </div>
+
+    <div class="f admin-city-wrap" id="${prefix}CityWrap">
+      <label for="${prefix}CustCity">Destination City <span class="req">*</span></label>
+      <div class="admin-city-search-box">
+        <input id="${prefix}CustCity"
+          type="text"
+          autocomplete="off"
+          value="${esc(currentCity)}"
+          placeholder="Search or select city..."
+          onfocus="openAdminCityDropdown('${prefix}', true)"
+          oninput="handleAdminCityInput('${prefix}')"
+          required>
+        <button type="button"
+          class="admin-city-toggle"
+          aria-label="Toggle cities dropdown"
+          onmousedown="event.preventDefault()"
+          onclick="toggleAdminCityDropdown('${prefix}')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="${prefix}CityDropdown" class="admin-city-menu" style="display:none"></div>
+      </div>
+    </div>
+  `;
+}
+
+function _triggerAdminCityShippingRecalc(prefix) {
+  if (prefix === "mo" && typeof handleManualOrderCityChange === "function") {
+    handleManualOrderCityChange();
+  } else if (prefix === "eo" && typeof handleEditOrderCityChange === "function") {
+    handleEditOrderCityChange();
+  }
+}
+
+function renderAdminCityDropdown(prefix = "mo", showAllForProvince = false) {
+  const menu = $(`#${prefix}CityDropdown`);
+  const wrap = $(`#${prefix}CityWrap`);
+  if (!menu) return;
+
+  const provEl = $(`#${prefix}CustProvince`);
+  const cityInput = $(`#${prefix}CustCity`);
+  const provVal = provEl ? _normalizeAdminProvince(provEl.value) : "";
+  const allCities = window.PAKISTAN_CITIES || [];
+  const rawQuery = cityInput ? cityInput.value.trim() : "";
+  const q = showAllForProvince ? "" : rawQuery.toLowerCase();
+
+  const pool = provVal
+    ? allCities.filter(c => _normalizeAdminProvince(c.prov) === provVal)
+    : allCities;
+
+  const filtered = q
+    ? pool.filter(c => c.city.toLowerCase().includes(q) || (!provVal && c.prov.toLowerCase().includes(q)))
+    : pool;
+
+  const headText = provVal
+    ? `${esc(provVal)} Cities (${filtered.length})`
+    : `All Pakistan Cities (${filtered.length}) · Select a province to narrow`;
+
+  let bodyHtml = `<div class="admin-city-menu-head">${headText}</div>`;
+  const curCityLow = rawQuery.toLowerCase();
+
+  if (!filtered.length) {
+    const safeCustom = rawQuery.replace(/'/g, "\\'");
+    const safeProv = provVal.replace(/'/g, "\\'");
+    bodyHtml += rawQuery
+      ? `<div class="admin-city-item" onmousedown="event.preventDefault()" onclick="selectAdminCityOption('${prefix}', '${safeCustom}', '${safeProv}')">
+           <span class="admin-city-item-name">Use "${esc(rawQuery)}"</span>
+           <span class="admin-city-item-prov">${provVal ? esc(provVal) : "Custom city"}</span>
+         </div>`
+      : `<div class="admin-city-empty">No matching city found. Type any city or town name.</div>`;
+  } else {
+    bodyHtml += filtered.map(c => {
+      const isSelected = c.city.toLowerCase() === curCityLow;
+      const jsCity = c.city.replace(/'/g, "\\'");
+      const jsProv = c.prov.replace(/'/g, "\\'");
+      return `
+        <div class="admin-city-item ${isSelected ? "selected" : ""}" onmousedown="event.preventDefault()" onclick="selectAdminCityOption('${prefix}', '${jsCity}', '${jsProv}')">
+          <span class="admin-city-item-name">${esc(c.city)}</span>
+          <span class="admin-city-item-meta">
+            ${c.badge ? `<span class="admin-city-item-badge">${esc(c.badge)}</span>` : ""}
+            ${!provVal ? `<span class="admin-city-item-prov">${esc(c.prov)}</span>` : ""}
+          </span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  menu.innerHTML = bodyHtml;
+  menu.style.display = "block";
+  if (wrap) wrap.classList.add("open");
+}
+
+function openAdminCityDropdown(prefix = "mo", showAllForProvince = false) {
+  ["mo", "eo"].forEach(p => {
+    if (p !== prefix) closeAdminCityDropdown(p);
+  });
+  renderAdminCityDropdown(prefix, showAllForProvince);
+}
+
+function closeAdminCityDropdown(prefix = "mo") {
+  const menu = $(`#${prefix}CityDropdown`);
+  const wrap = $(`#${prefix}CityWrap`);
+  if (menu) menu.style.display = "none";
+  if (wrap) wrap.classList.remove("open");
+}
+
+function toggleAdminCityDropdown(prefix = "mo") {
+  const menu = $(`#${prefix}CityDropdown`);
+  const isOpen = menu && menu.style.display === "block";
+  if (isOpen) {
+    closeAdminCityDropdown(prefix);
+  } else {
+    openAdminCityDropdown(prefix, true);
+    const inp = $(`#${prefix}CustCity`);
+    if (inp) inp.focus();
+  }
+}
+
+function selectAdminCityOption(prefix = "mo", cityName = "", provName = "") {
+  const cityInput = $(`#${prefix}CustCity`);
+  const provEl = $(`#${prefix}CustProvince`);
+  if (cityInput) cityInput.value = cityName;
+  if (provEl && provName) {
+    const normProv = _normalizeAdminProvince(provName);
+    if (!provEl.value || _normalizeAdminProvince(provEl.value) !== normProv) {
+      provEl.value = normProv;
+    }
+  }
+  closeAdminCityDropdown(prefix);
+  _triggerAdminCityShippingRecalc(prefix);
+}
+
+function handleAdminProvinceChange(prefix = "mo") {
+  const provEl = $(`#${prefix}CustProvince`);
+  const cityInput = $(`#${prefix}CustCity`);
+  const newProv = provEl ? _normalizeAdminProvince(provEl.value) : "";
+
+  if (cityInput) {
+    const curCity = cityInput.value.trim();
+    if (curCity && newProv) {
+      const match = (window.PAKISTAN_CITIES || []).find(c => c.city.toLowerCase() === curCity.toLowerCase());
+      if (!match || _normalizeAdminProvince(match.prov) !== newProv) {
+        cityInput.value = "";
+      }
+    }
+  }
+
+  _triggerAdminCityShippingRecalc(prefix);
+  openAdminCityDropdown(prefix, true);
+  if (cityInput) cityInput.focus();
+}
+
+function handleAdminCityInput(prefix = "mo") {
+  _triggerAdminCityShippingRecalc(prefix);
+  renderAdminCityDropdown(prefix, false);
+}
+
 // Open Modal to Add New Manual Order
 function openAddOrderModal() {
   let modal = $("#dlg-add-order-modal");
@@ -866,11 +1066,6 @@ function openAddOrderModal() {
   const deliveryCfg = (window.BRAND_CONFIG && window.BRAND_CONFIG.delivery) || { fee: 200, freeShippingThreshold: 5000 };
   const allCoupons = _getManualOrderCoupons();
   const defaultAutoCoupon = allCoupons.find(c => c.autoApply) || null;
-
-  const prov = [
-    "Punjab", "Sindh", "Islamabad Capital Territory", "Khyber Pakhtunkhwa",
-    "Balochistan", "Gilgit-Baltistan", "Azad Jammu & Kashmir"
-  ];
 
   modal.innerHTML = `
     <div class="dlg" style="width:min(740px,94vw);max-height:90vh;overflow-y:auto">
@@ -916,17 +1111,7 @@ function openAddOrderModal() {
             <input id="moCustAddress" placeholder="House #, Street name, Sector / Area" required>
           </div>
 
-          <div class="f">
-            <label for="moCustCity">Destination City <span class="req">*</span></label>
-            <input id="moCustCity" placeholder="e.g. Lahore, Karachi, Islamabad, Kohat" oninput="handleManualOrderCityChange()" required>
-          </div>
-
-          <div class="f">
-            <label for="moCustProvince">Province <span class="req">*</span></label>
-            <select id="moCustProvince">
-              ${prov.map(p => `<option value="${p}">${p}</option>`).join("")}
-            </select>
-          </div>
+          ${_renderAdminProvinceCityFields("mo", "", "", true)}
 
           <div class="f full">
             <label for="moCustNotes">Order Notes / Landmark Instructions <span class="hint">(Optional)</span></label>
@@ -1977,12 +2162,7 @@ function openEditOrderModal(orderId) {
     : null;
   const hasCustomDiscount = !matchedCoupon && (Number(o.discount || 0) > 0 || String(o.couponCode || "").toUpperCase() === "CUSTOM");
 
-  const provList = [
-    "Punjab", "Sindh", "Islamabad Capital Territory", "Khyber Pakhtunkhwa",
-    "Balochistan", "Gilgit-Baltistan", "Azad Jammu & Kashmir"
-  ];
-  const curProv = cust.province || "Khyber Pakhtunkhwa";
-  if (curProv && !provList.includes(curProv)) provList.unshift(curProv);
+  const curProv = _normalizeAdminProvince(cust.province || "");
 
   const payOptions = [
     "Cash on Delivery (COD)",
@@ -2035,16 +2215,7 @@ function openEditOrderModal(orderId) {
             <label for="eoCustAddress">Street Address / House / Landmark <span class="req">*</span></label>
             <input id="eoCustAddress" value="${esc(cust.address || "")}" required>
           </div>
-          <div class="f">
-            <label for="eoCustCity">Destination City <span class="req">*</span></label>
-            <input id="eoCustCity" value="${esc(cust.city || "")}" oninput="handleEditOrderCityChange()" required>
-          </div>
-          <div class="f">
-            <label for="eoCustProvince">Province <span class="req">*</span></label>
-            <select id="eoCustProvince">
-              ${provList.map(p => `<option value="${esc(p)}" ${p === curProv ? "selected" : ""}>${esc(p)}</option>`).join("")}
-            </select>
-          </div>
+          ${_renderAdminProvinceCityFields("eo", curProv, cust.city || "", !curProv)}
           <div class="f full">
             <label for="eoCustNotes">Order Notes / Instructions <span class="hint">(Optional)</span></label>
             <textarea id="eoCustNotes" rows="2">${esc(cust.notes || "")}</textarea>
@@ -4319,6 +4490,28 @@ async function manualRefreshOrders() {
   }
 }
 window.manualRefreshOrders = manualRefreshOrders;
+window.renderAdminCityDropdown = renderAdminCityDropdown;
+window.openAdminCityDropdown = openAdminCityDropdown;
+window.closeAdminCityDropdown = closeAdminCityDropdown;
+window.toggleAdminCityDropdown = toggleAdminCityDropdown;
+window.selectAdminCityOption = selectAdminCityOption;
+window.handleAdminProvinceChange = handleAdminProvinceChange;
+window.handleAdminCityInput = handleAdminCityInput;
+
+// Dismiss Admin City Dropdown when clicking outside or pressing Escape
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".admin-city-wrap")) {
+    closeAdminCityDropdown("mo");
+    closeAdminCityDropdown("eo");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeAdminCityDropdown("mo");
+    closeAdminCityDropdown("eo");
+  }
+});
 
 if (document.readyState === "loading") {
   window.addEventListener("DOMContentLoaded", initAdmin);

@@ -512,29 +512,29 @@ function renderPdpCrossSell(currentProduct, allProducts) {
 
   const getPitch = (item, curr) => {
     if (item.id === "msr-bundle-3" || (item.weight && item.weight.includes("Pack of 3"))) {
-      return "🎁 Luxury Gift Box: All 3 sizes (250g + 500g + 1kg) in premium gift box with special double discount!";
+      return "Complete collection (250g + 500g + 1kg) in a luxury gift box with bundle savings.";
     }
     const currW = String(curr.weight || curr.id || "").toLowerCase();
     const itemW = String(item.weight || item.id || "").toLowerCase();
     if (currW.includes("500")) {
-      if (itemW.includes("1kg") || itemW.includes("1000")) return "Family Value Pack: Double your volume for just PKR 1,440 more! Lowest cost per gram.";
-      if (itemW.includes("250")) return "Trial &amp; Travel Pack: Compact jar for office desk or first trial.";
-    } else if (currW.includes("1kg") || currW.includes("1000")) {
-      if (itemW.includes("500")) return "Everyday Pantry Bestseller: Standard jar for daily snacking.";
-      if (itemW.includes("250")) return "Starter &amp; Travel Jar: Ultra-portable compact jar for on-the-go nourishment.";
+      if (itemW.includes("1kg") || itemW.includes("1000")) return "Double volume family jar — best value per gram for daily household enjoyment.";
+      if (itemW.includes("250")) return "Compact starter & travel jar — ideal for office desk or first-time tasting.";
+    } else if (currW.includes("1kg") || itemW.includes("1000")) {
+      if (itemW.includes("500")) return "Everyday pantry bestseller — our classic signature 500g jar.";
+      if (itemW.includes("250")) return "Ultra-portable compact jar for travel, gym bag, and office snacking.";
     } else if (currW.includes("250")) {
-      if (itemW.includes("500")) return "Most Popular Standard Jar: Double your jar volume with our classic customer favorite!";
-      if (itemW.includes("1kg") || itemW.includes("1000")) return "Maximum Savings: 4x the volume at our lowest price per gram for the whole family.";
+      if (itemW.includes("500")) return "Double the jar size — our most popular everyday family favorite.";
+      if (itemW.includes("1kg") || itemW.includes("1000")) return "4x the nourishment at our lowest cost per gram for the whole household.";
     }
-    return item.subtitle || item.shortDesc || "Pure natural honey &amp; dry fruit blend.";
+    return item.subtitle || item.shortDesc || "Pure mountain honey & roasted dry fruits.";
   };
 
   return `
-    <div class="pdp-cross-sell-section">
+    <section class="pdp-cross-sell-section" aria-label="Other Sizes and Luxury Packs">
       <div class="pdp-cs-header">
-        <span class="pdp-cs-eyebrow">Explore Other Sizes &amp; Luxury Packs</span>
-        <h3 class="pdp-cs-title">Customers Also Purchase</h3>
-        <p class="pdp-cs-sub">Each jar is crafted with the exact same 100% natural formula in distinct convenient sizes.</p>
+        <span class="pdp-cs-eyebrow">Explore Other Sizes &amp; Bundles</span>
+        <h2 class="pdp-cs-title">Complete Your Selection</h2>
+        <p class="pdp-cs-sub">Same 100% pure mountain honey &amp; whole roasted nuts, tailored to your household needs.</p>
       </div>
       <div class="pdp-cs-grid">
         ${otherProducts.map(item => {
@@ -542,36 +542,44 @@ function renderPdpCrossSell(currentProduct, allProducts) {
           const displayPrice = itemPromo ? itemPromo.promoPrice : item.price;
           const origPrice = itemPromo ? itemPromo.originalPrice : item.comparePrice;
           const pitch = getPitch(item, currentProduct);
-          const thumbSrc = (item.img && (item.img.front || item.img.pair)) || "assets/images/products/front.webp";
+          const thumbSrc = (typeof getProductGallery === "function")
+            ? getProductGallery(item)[0]
+            : ((item.img && (item.img.front || item.img.pair)) || "assets/images/products/front.webp");
+          const cleanTitle = String(item.title || item.name || "Honey Nut Mix").replace(/\s*\([^)]*\)\s*$/, "").trim();
+          const badgeLabel = String(item.badge || item.weight || "").replace(/^[^\w]+/, "").trim();
 
           return `
-            <div class="pdp-cs-card">
-              <div class="pdp-cs-top">
-                <a href="#/product/${item.slug}" class="pdp-cs-img-wrap" aria-label="${esc(item.title)}">
-                  <img src="${thumbSrc}" alt="${esc(item.title)}" loading="lazy" decoding="async">
-                </a>
-                <span class="pdp-cs-badge">${esc(item.badge || item.weight)}</span>
-                <h4 class="pdp-cs-name"><a href="#/product/${item.slug}">${esc(item.title)}</a></h4>
+            <article class="pdp-cs-card">
+              <a href="#/product/${item.slug}" class="pdp-cs-stage" aria-label="${esc(item.title)}">
+                ${badgeLabel ? `<span class="pdp-cs-badge">${esc(badgeLabel)}</span>` : ""}
+                <img src="${thumbSrc}" alt="${esc(item.title)}" loading="lazy" decoding="async">
+              </a>
+              <div class="pdp-cs-body">
+                <h3 class="pdp-cs-name">
+                  <a href="#/product/${item.slug}">
+                    ${esc(cleanTitle)} <span class="pdp-cs-w">(${esc(item.weight)})</span>
+                  </a>
+                </h3>
                 <div class="pdp-cs-pricing">
                   <span class="pdp-cs-price">${money(displayPrice)}</span>
                   ${origPrice ? `<span class="pdp-cs-orig">${money(origPrice)}</span>` : ""}
                   ${itemPromo ? `<span class="pdp-cs-save">Save ${money(itemPromo.savings)}</span>` : ""}
                 </div>
+                <p class="pdp-cs-pitch">${pitch}</p>
+                <div class="pdp-cs-actions">
+                  <a href="#/product/${item.slug}" class="pdp-cs-btn">
+                    View Details
+                  </a>
+                  <button type="button" class="pdp-cs-quick-add" data-act="add" data-pid="${item.id}" data-q="1" title="Add ${esc(item.weight)} to Cart">
+                    ${ICON.cart} Add to Cart
+                  </button>
+                </div>
               </div>
-              <p class="pdp-cs-pitch">${pitch}</p>
-              <div class="pdp-cs-actions">
-                <a href="#/product/${item.slug}" class="btn btn-sm btn-line pdp-cs-btn">
-                  View ${esc(item.weight || "Size")} &rarr;
-                </a>
-                <button type="button" class="btn btn-sm btn-gold pdp-cs-quick-add" data-act="add" data-pid="${item.id}" data-q="1" title="Quick Add to Cart">
-                  ${ICON.cart} Add
-                </button>
-              </div>
-            </div>
+            </article>
           `;
         }).join("")}
       </div>
-    </div>
+    </section>
   `;
 }
 

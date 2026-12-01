@@ -3662,63 +3662,65 @@ select:-webkit-autofill:focus {
 /* --- 1. Full-Width Luxury Trust Strip across PDP --- */
 .pdp-trust-strip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin: 32px 0 24px;
-  padding: 16px 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 34px 0 26px;
+  padding: 20px 24px;
   background: #fdfaf4;
   border: 1.5px solid #ebd9b8;
-  border-radius: 14px;
-  box-shadow: 0 2px 10px rgba(20, 16, 10, 0.03);
+  border-radius: 16px;
+  box-shadow: 0 3px 14px rgba(20, 16, 10, 0.04);
 }
 
+.pdp-trust-card,
 .pdp-trust-item {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
 }
 
-.pdp-trust-item .pdp-trust-icon {
+.pdp-trust-icon {
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: #ffffff;
-  border: 1px solid #ebd9b8;
+  border: 1.5px solid #ebd9b8;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #92580c;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 6px rgba(20, 16, 10, 0.05);
 }
 
-.pdp-trust-item .pdp-trust-icon svg {
-  width: 18px;
-  height: 18px;
+.pdp-trust-icon svg {
+  width: 19px;
+  height: 19px;
   stroke-width: 2;
 }
 
-.pdp-trust-item .pdp-trust-text {
+.pdp-trust-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 
-.pdp-trust-item .pdp-trust-text strong {
-  font-size: 13.5px;
+.pdp-trust-text strong {
+  font-size: 14px;
   font-weight: 700;
   color: #14100a;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
-.pdp-trust-item .pdp-trust-text span {
-  font-size: 12px;
+.pdp-trust-text span {
+  font-size: 12.5px;
   color: #5c4832;
   line-height: 1.4;
 }
 
-.pdp-trust-item .pdp-trust-text span b {
+.pdp-trust-text span b {
   color: #047857;
   font-weight: 700;
 }
@@ -3726,8 +3728,8 @@ select:-webkit-autofill:focus {
 @media (max-width: 860px) {
   .pdp-trust-strip {
     grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 14px 16px;
+    gap: 14px;
+    padding: 16px 18px;
   }
 }
 
@@ -3736,6 +3738,7 @@ select:-webkit-autofill:focus {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 12.5px;
   font-weight: 600;
@@ -3754,37 +3757,41 @@ select:-webkit-autofill:focus {
   display: none !important;
 }
 
-/* --- 2. Full-Width Horizontal Cross-Sell Recommendation Grid --- */
+/* --- 2. Full-Width Luxury Cross-Sell Recommendation Grid --- */
 .pdp-cross-sell-section {
-  margin-top: 36px;
-  padding: 32px 0 12px;
-  border-top: 1.5px dashed #ebd9b8;
+  margin-top: 38px;
+  padding: 34px 0 8px;
+  border-top: 1.5px solid #eadcc6;
 }
 
 .pdp-cs-header {
-  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 24px;
 }
 
 .pdp-cs-eyebrow {
   display: inline-block;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: #854d0e;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .pdp-cs-title {
-  font-family: var(--serif, "Playfair Display", Georgia, serif);
-  font-size: clamp(20px, 3vw, 24px);
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: clamp(22px, 3vw, 28px);
   font-weight: 700;
   color: #14100a;
-  margin: 0 0 4px;
+  margin: 0 0 6px;
+  line-height: 1.2;
 }
 
 .pdp-cs-sub {
-  font-size: 14px;
+  font-size: 14.5px;
   color: #6b5842;
   margin: 0;
   line-height: 1.5;
@@ -3792,84 +3799,100 @@ select:-webkit-autofill:focus {
 
 .pdp-cs-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 @media (max-width: 960px) {
   .pdp-cs-grid {
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pdp-cs-grid {
+    grid-template-columns: 1fr;
     gap: 14px;
   }
 }
 
 .pdp-cs-card {
   background: #ffffff;
-  border: 1.5px solid #ecddc5;
-  border-radius: 14px;
-  padding: 16px;
-  box-shadow: 0 2px 8px rgba(20, 16, 10, 0.03);
+  border: 1.5px solid #ebd9b8;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(20, 16, 10, 0.04);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  min-width: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .pdp-cs-card:hover {
   border-color: #d6a736;
-  box-shadow: 0 6px 18px rgba(214, 167, 54, 0.14);
-  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(20, 16, 10, 0.09);
+  transform: translateY(-4px);
 }
 
-.pdp-cs-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.pdp-cs-img-wrap {
-  flex-shrink: 0;
-  width: 58px;
-  height: 58px;
-  border-radius: 10px;
-  background: #fdfbf7;
-  border: 1px solid #ebd9b8;
+.pdp-cs-stage {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 196px;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 45%, #261e12 0%, #0d0a06 85%);
+  border-bottom: 1.5px solid rgba(214, 167, 54, 0.25);
   overflow: hidden;
 }
 
-.pdp-cs-img-wrap img {
-  width: 100%;
-  height: 100%;
+.pdp-cs-stage img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
+  transition: transform 0.35s ease;
 }
 
-.pdp-cs-meta {
+.pdp-cs-card:hover .pdp-cs-stage img {
+  transform: scale(1.04);
+}
+
+.pdp-cs-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f7de8f;
+  background: rgba(20, 15, 8, 0.9);
+  border: 1px solid rgba(214, 167, 54, 0.55);
+  padding: 4px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+.pdp-cs-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-width: 0;
 }
 
-.pdp-cs-badge {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 700;
-  color: #78350f;
-  background: #fef3c7;
-  padding: 2px 7px;
-  border-radius: 4px;
-  margin-bottom: 3px;
-}
-
 .pdp-cs-name {
-  font-size: 14.5px;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 17.5px;
   font-weight: 700;
   color: #14100a;
-  margin: 0 0 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin: 0 0 8px;
+  line-height: 1.3;
 }
 
 .pdp-cs-name a {
@@ -3881,64 +3904,72 @@ select:-webkit-autofill:focus {
   color: #854d0e;
 }
 
+.pdp-cs-w {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #854d0e;
+}
+
 .pdp-cs-pricing {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: baseline;
+  gap: 8px;
   flex-wrap: wrap;
+  margin-bottom: 10px;
 }
 
 .pdp-cs-price {
-  font-size: 15px;
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 20px;
   font-weight: 700;
   color: #047857;
 }
 
 .pdp-cs-orig {
-  font-size: 12px;
+  font-size: 13px;
   color: #8c7e6c;
   text-decoration: line-through;
 }
 
 .pdp-cs-save {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   color: #065f46;
   background: #d1fae5;
-  padding: 1px 6px;
-  border-radius: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
 }
 
 .pdp-cs-pitch {
-  font-size: 12.5px;
-  color: #4a3b2b;
-  line-height: 1.45;
-  margin: 12px 0 14px;
-  padding: 8px 12px;
-  background: #faf6ee;
-  border-left: 3px solid #d6a736;
-  border-radius: 0 6px 6px 0;
+  font-size: 13.5px;
+  color: #5c4832;
+  line-height: 1.5;
+  margin: 0 0 18px;
   flex: 1;
 }
 
 .pdp-cs-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 10px;
+  margin-top: auto;
 }
 
 .pdp-cs-btn {
-  flex: 1;
-  text-align: center;
-  font-size: 12.5px;
-  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  padding: 10px 12px;
   font-weight: 700;
   background: #ffffff;
   border: 1.5px solid #14100a;
   color: #14100a;
-  border-radius: 8px;
+  border-radius: 10px;
   text-decoration: none;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .pdp-cs-btn:hover {
@@ -3950,26 +3981,28 @@ select:-webkit-autofill:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  font-size: 12.5px;
-  padding: 8px 14px;
+  gap: 6px;
+  font-size: 13px;
+  padding: 10px 14px;
   font-weight: 700;
   background: linear-gradient(135deg, #f7de8f, #d6a736);
   color: #14100a;
-  border: none;
-  border-radius: 8px;
+  border: 1.5px solid #d6a736;
+  border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .pdp-cs-quick-add:hover {
   background: linear-gradient(135deg, #fae5a0, #e0b445);
-  box-shadow: 0 2px 8px rgba(214, 167, 54, 0.3);
+  box-shadow: 0 4px 12px rgba(214, 167, 54, 0.3);
 }
 
 .pdp-cs-quick-add svg {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 /* --- 3. Luxury Tabbed Interface --- */

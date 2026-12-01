@@ -918,11 +918,11 @@ views.product = (slug) => {
 
           ${renderPdpTrustStrip(D)}
 
-          ${renderPdpCrossSell(p, allProds)}
-
           ${renderPdpTabs(p)}
 
           ${renderPdpFaq()}
+
+          ${renderPdpCrossSell(p, allProds)}
         </div>
       </section>
       <div class="mbar">

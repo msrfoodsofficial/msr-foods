@@ -4175,7 +4175,7 @@ select:-webkit-autofill:focus {
   border-radius: 10px;
 }
 
-.pdp-ing-check {
+.pdp-ing-pill .pdp-ing-check {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4184,9 +4184,18 @@ select:-webkit-autofill:focus {
   border-radius: 50%;
   background: #047857;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
+  line-height: 1;
   flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pdp-ing-pill .pdp-ing-check svg {
+  width: 13px;
+  height: 13px;
+  stroke: #ffffff;
+  stroke-width: 2.8;
 }
 
 .pdp-ing-pill strong {
@@ -4197,7 +4206,7 @@ select:-webkit-autofill:focus {
   margin-bottom: 2px;
 }
 
-.pdp-ing-pill span {
+.pdp-ing-pill div span {
   font-size: 12.5px;
   color: #5c4832;
   line-height: 1.4;

@@ -4019,18 +4019,12 @@ select:-webkit-autofill:focus {
   display: flex;
   background: #fbf7ee;
   border-bottom: 1.5px solid #ecd8b8;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.pdp-tabs-nav::-webkit-scrollbar {
-  display: none;
 }
 
 .pdp-tab-btn {
   flex: 1;
-  min-width: 140px;
-  padding: 15px 14px;
+  min-width: 0;
+  padding: 16px 12px;
   font-family: inherit;
   font-size: 14.5px;
   font-weight: 600;
@@ -4044,14 +4038,9 @@ select:-webkit-autofill:focus {
   white-space: nowrap;
 }
 
-.pdp-specs-single-wrap {
-  max-width: 780px;
-  margin: 0 auto;
-}
-
 .pdp-tab-btn:hover {
   color: #14100a;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .pdp-tab-btn.active {
@@ -4060,6 +4049,40 @@ select:-webkit-autofill:focus {
   background: #ffffff;
   border-bottom-color: #d6a736;
   box-shadow: 0 -2px 0 #d6a736 inset;
+}
+
+@media (max-width: 820px) {
+  .pdp-tabs-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+    background: #fbf7ee;
+  }
+
+  .pdp-tab-btn {
+    padding: 11px 10px;
+    font-size: 13px;
+    white-space: normal;
+    line-height: 1.25;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e6d5b8;
+    border-bottom-width: 1px;
+    color: #4a3b2b;
+    box-shadow: none;
+  }
+
+  .pdp-tab-btn:last-child {
+    grid-column: span 2;
+  }
+
+  .pdp-tab-btn.active {
+    background: #14100a;
+    color: #f7de8f;
+    border-color: #14100a;
+    box-shadow: 0 3px 10px rgba(20, 16, 10, 0.16);
+  }
 }
 
 .pdp-tabs-content {
@@ -4270,72 +4293,225 @@ select:-webkit-autofill:focus {
   margin: 0;
 }
 
-/* Specs & Physical Label Nutrition in Tab 3 */
-.pdp-specs-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
-
-.pdp-specs-tbl {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.pdp-specs-tbl td {
-  padding: 12px 14px;
-  font-size: 14px;
-  border-bottom: 1px solid #ebd9b8;
-  color: #2e261d;
-}
-
-.pdp-specs-tbl td:first-child {
-  font-weight: 700;
-  color: #14100a;
-  width: 42%;
-}
-
-.pdp-vitamins-box {
-  background: #fdfaf4;
-  border: 1.5px solid #ecd8b8;
-  border-radius: 12px;
-  padding: 16px;
-}
-
-.pdp-vitamins-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 16px;
-}
-
-.pdp-vit-row {
+/* Full-Width Tab Headers, Specifications Cards, Nutrition Facts & Vitamins Grids */
+.pdp-tab-head-row {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eee4d2;
+}
+
+.pdp-tab-sub {
+  font-size: 13.5px !important;
+  color: #6b5842 !important;
+  margin: 0 !important;
+  line-height: 1.45 !important;
+}
+
+.pdp-tab-pill-badge {
+  display: inline-flex;
   align-items: center;
-  padding: 6px 0;
-  border-bottom: 1px dashed #e8dec8;
-  font-size: 13px;
-}
-
-.pdp-vit-name {
-  color: #5c4832;
-}
-
-.pdp-vit-val {
-  color: #14100a;
+  font-size: 11.5px;
   font-weight: 700;
+  color: #78350f;
+  background: #fef3c7;
+  border: 1px solid #f5d88c;
+  padding: 5px 12px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.pdp-tab-footnote {
+  font-size: 12.5px !important;
+  color: #786550 !important;
+  margin: 16px 0 0 !important;
+  line-height: 1.5 !important;
+}
+
+/* Tab 3: Specifications Full-Width Grid */
+.pdp-spec-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pdp-spec-card {
+  background: #faf6ee;
+  border: 1px solid #ebd9b8;
+  border-radius: 12px;
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pdp-spec-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #854d0e;
+}
+
+.pdp-spec-val {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #14100a;
+  line-height: 1.45;
 }
 
 @media (max-width: 768px) {
-  .pdp-specs-grid {
+  .pdp-spec-cards {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 10px;
   }
 }
 
-@media (max-width: 480px) {
-  .pdp-vitamins-grid {
+/* Tab 4: Nutrition Facts Full-Width Strip & Breakdown */
+.pdp-macro-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.pdp-macro-card {
+  background: #faf6ee;
+  border: 1px solid #ebd9b8;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pdp-macro-card.pdp-macro-accent {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.pdp-macro-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b5842;
+}
+
+.pdp-macro-val {
+  font-family: var(--serif, "Fraunces", Georgia, serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: #14100a;
+}
+
+.pdp-macro-card.pdp-macro-accent .pdp-macro-val {
+  color: #047857;
+}
+
+.pdp-nut-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pdp-nut-box {
+  background: #ffffff;
+  border: 1.5px solid #ecd8b8;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.pdp-nut-box-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #854d0e;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #f3ead8;
+}
+
+.pdp-nut-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdp-nut-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f4ede0;
+  font-size: 13.5px;
+  color: #5c4832;
+}
+
+.pdp-nut-row:last-child {
+  border-bottom: none;
+}
+
+.pdp-nut-row-main {
+  font-weight: 700;
+  color: #14100a;
+}
+
+@media (max-width: 768px) {
+  .pdp-macro-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pdp-nut-breakdown {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Tab 5: Vitamins & Minerals Full-Width Cards */
+.pdp-vit-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pdp-vit-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  background: #faf6ee;
+  border: 1px solid #ebd9b8;
+  border-radius: 10px;
+}
+
+.pdp-vit-card .pdp-vit-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2e261d;
+}
+
+.pdp-vit-badge {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #78350f;
+  background: #ffffff;
+  border: 1px solid #ebd9b8;
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .pdp-vit-cards {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
 

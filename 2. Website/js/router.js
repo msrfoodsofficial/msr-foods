@@ -685,57 +685,117 @@ function renderPdpTabs(p) {
         </div>
 
         <div class="pdp-tab-pane" id="pdp-tab-specs" role="tabpanel">
-          <div class="pdp-tab-prose pdp-specs-single-wrap">
-            <h3 class="pdp-tab-heading">Product Specifications</h3>
-            <table class="tbl pdp-specs-tbl">
-              <tbody>
-                <tr><td>Product Name</td><td>${esc(p.name)}</td></tr>
-                <tr><td>Net Weight</td><td><strong>${esc(p.netWeight)}</strong></td></tr>
-                <tr><td>Packaging</td><td>${esc(p.packaging)}</td></tr>
-                <tr><td>Shelf Life</td><td>${esc(p.shelfLife)}</td></tr>
-                <tr><td>Origin &amp; Facility</td><td>House#230 Street#3 Sector#4 KDA, Kohat, Pakistan</td></tr>
-                <tr><td>Storage Instructions</td><td>Store in a cool, dry place away from direct sunlight. Keep the jar tightly closed after each use.</td></tr>
-              </tbody>
-            </table>
+          <div class="pdp-tab-prose">
+            <div class="pdp-tab-head-row">
+              <div>
+                <h3 class="pdp-tab-heading" style="margin-bottom:4px">Product Specifications</h3>
+                <p class="pdp-tab-sub">Batch packaging standards, shelf life, and handling details.</p>
+              </div>
+              <span class="pdp-tab-pill-badge">Seal Protected</span>
+            </div>
+            <div class="pdp-spec-cards">
+              <div class="pdp-spec-card">
+                <span class="pdp-spec-label">Product Name</span>
+                <strong class="pdp-spec-val">${esc(p.name)}</strong>
+              </div>
+              <div class="pdp-spec-card">
+                <span class="pdp-spec-label">Net Weight</span>
+                <strong class="pdp-spec-val">${esc(p.netWeight)}</strong>
+              </div>
+              <div class="pdp-spec-card">
+                <span class="pdp-spec-label">Packaging</span>
+                <strong class="pdp-spec-val">${esc(p.packaging)}</strong>
+              </div>
+              <div class="pdp-spec-card">
+                <span class="pdp-spec-label">Shelf Life</span>
+                <strong class="pdp-spec-val">${esc(p.shelfLife)}</strong>
+              </div>
+              <div class="pdp-spec-card">
+                <span class="pdp-spec-label">Origin &amp; Facility</span>
+                <strong class="pdp-spec-val">House#230 Street#3 Sector#4 KDA, Kohat, Pakistan</strong>
+              </div>
+              <div class="pdp-spec-card">
+                <span class="pdp-spec-label">Storage Instructions</span>
+                <strong class="pdp-spec-val">Store in a cool, dry place away from direct sunlight. Keep tightly closed after use.</strong>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="pdp-tab-pane" id="pdp-tab-nutrition" role="tabpanel">
-          <div class="pdp-tab-prose pdp-specs-single-wrap">
-            <h3 class="pdp-tab-heading">Nutrition Facts (Approx. ${labelWeightTitle})</h3>
-            <table class="tbl pdp-specs-tbl">
-              <tbody>
-                <tr><td><strong>Energy (Calories)</strong></td><td><strong>${nut.energy}</strong></td></tr>
-                <tr><td><strong>Protein</strong></td><td><strong>${nut.protein}</strong></td></tr>
-                <tr><td><strong>Total Fat</strong></td><td><strong>${nut.totalFat}</strong></td></tr>
-                <tr style="background:#faf7f0"><td>&nbsp;&nbsp;• Saturated Fat</td><td>${nut.saturatedFat}</td></tr>
-                <tr style="background:#faf7f0"><td>&nbsp;&nbsp;• Unsaturated Fat</td><td>${nut.unsaturatedFat}</td></tr>
-                <tr><td><strong>Carbohydrates</strong></td><td><strong>${nut.carbohydrates}</strong></td></tr>
-                <tr style="background:#faf7f0"><td>&nbsp;&nbsp;• Dietary Fiber</td><td>${nut.dietaryFiber}</td></tr>
-                <tr style="background:#faf7f0"><td>&nbsp;&nbsp;• Total Sugars</td><td>${nut.totalSugars}</td></tr>
-                <tr><td><strong>Sodium</strong></td><td><strong>${nut.sodium}</strong></td></tr>
-              </tbody>
-            </table>
-            <p style="font-size:12px;color:#786550;margin-top:12px;line-height:1.5">
+          <div class="pdp-tab-prose">
+            <div class="pdp-tab-head-row">
+              <div>
+                <h3 class="pdp-tab-heading" style="margin-bottom:4px">Nutrition Facts</h3>
+                <p class="pdp-tab-sub">Approximate nutritional profile calibrated per jar/pack weight.</p>
+              </div>
+              <span class="pdp-tab-pill-badge">${esc(labelWeightTitle)}</span>
+            </div>
+
+            <div class="pdp-macro-strip">
+              <div class="pdp-macro-card">
+                <span class="pdp-macro-label">Energy (Calories)</span>
+                <strong class="pdp-macro-val">${nut.energy}</strong>
+              </div>
+              <div class="pdp-macro-card pdp-macro-accent">
+                <span class="pdp-macro-label">Protein</span>
+                <strong class="pdp-macro-val">${nut.protein}</strong>
+              </div>
+              <div class="pdp-macro-card">
+                <span class="pdp-macro-label">Total Fat</span>
+                <strong class="pdp-macro-val">${nut.totalFat}</strong>
+              </div>
+              <div class="pdp-macro-card">
+                <span class="pdp-macro-label">Carbohydrates</span>
+                <strong class="pdp-macro-val">${nut.carbohydrates}</strong>
+              </div>
+            </div>
+
+            <div class="pdp-nut-breakdown">
+              <div class="pdp-nut-box">
+                <h4 class="pdp-nut-box-title">Fat &amp; Sodium Profile</h4>
+                <div class="pdp-nut-list">
+                  <div class="pdp-nut-row pdp-nut-row-main"><span>Total Fat</span><strong>${nut.totalFat}</strong></div>
+                  <div class="pdp-nut-row"><span>Saturated Fat</span><span>${nut.saturatedFat}</span></div>
+                  <div class="pdp-nut-row"><span>Unsaturated Fat (Healthy Fats)</span><span>${nut.unsaturatedFat}</span></div>
+                  <div class="pdp-nut-row pdp-nut-row-main"><span>Sodium</span><strong>${nut.sodium}</strong></div>
+                </div>
+              </div>
+              <div class="pdp-nut-box">
+                <h4 class="pdp-nut-box-title">Carbohydrate &amp; Fiber Profile</h4>
+                <div class="pdp-nut-list">
+                  <div class="pdp-nut-row pdp-nut-row-main"><span>Total Carbohydrates</span><strong>${nut.carbohydrates}</strong></div>
+                  <div class="pdp-nut-row"><span>Dietary Fiber</span><span>${nut.dietaryFiber}</span></div>
+                  <div class="pdp-nut-row"><span>Total Sugars (Natural Honey)</span><span>${nut.totalSugars}</span></div>
+                  <div class="pdp-nut-row"><span>Added Refined Sugar</span><span style="color:#047857;font-weight:700">0 g (Zero)</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="pdp-tab-footnote">
               * Nutritional values are calibrated per jar weight (${esc(p.weight || p.netWeight)}) matching the official product label.
             </p>
           </div>
         </div>
 
         <div class="pdp-tab-pane" id="pdp-tab-vitamins" role="tabpanel">
-          <div class="pdp-tab-prose pdp-specs-single-wrap">
-            <h3 class="pdp-tab-heading">Vitamins &amp; Minerals (${labelWeightTitle})</h3>
-            <div class="pdp-vitamins-box">
-              <div class="pdp-vitamins-grid">
-                ${(nut.vitamins || []).map(v => `
-                  <div class="pdp-vit-row">
-                    <span class="pdp-vit-name">${esc(v.name)}</span>
-                    <strong class="pdp-vit-val">${esc(v.amount)}</strong>
-                  </div>
-                `).join("")}
+          <div class="pdp-tab-prose">
+            <div class="pdp-tab-head-row">
+              <div>
+                <h3 class="pdp-tab-heading" style="margin-bottom:4px">Vitamins &amp; Minerals</h3>
+                <p class="pdp-tab-sub">Naturally occurring micronutrients from raw mountain honey and roasted whole nuts &amp; seeds.</p>
               </div>
+              <span class="pdp-tab-pill-badge">${esc(labelWeightTitle)}</span>
             </div>
-            <p style="font-size:12px;color:#786550;margin-top:12px;line-height:1.5">
+
+            <div class="pdp-vit-cards">
+              ${(nut.vitamins || []).map(v => `
+                <div class="pdp-vit-card">
+                  <span class="pdp-vit-name">${esc(v.name)}</span>
+                  <strong class="pdp-vit-badge">${esc(v.amount)}</strong>
+                </div>
+              `).join("")}
+            </div>
+            <p class="pdp-tab-footnote">
               * Naturally occurring micronutrient levels calibrated per jar weight (${esc(p.weight || p.netWeight)}) from raw mountain honey and roasted whole nuts &amp; seeds.
             </p>
           </div>

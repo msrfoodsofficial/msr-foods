@@ -164,14 +164,15 @@ function shell() {
     const promo = (typeof getBestPromoForProduct === "function") ? getBestPromoForProduct(p) : null;
     const displayPrice = promo ? promo.promoPrice : p.price;
     const origPrice = promo ? promo.originalPrice : p.comparePrice;
+    const baseName = String(p.name || p.title || "Honey Nut Mix").replace(/\s*\([^)]*\)\s*$/g, "").trim();
     return `
       <a href="#/product/${p.slug}" class="nav-drop-item">
         <div class="nav-drop-thumb">
-          <img src="${thumbImg}" alt="${esc(p.name)} ${p.weight}" loading="lazy">
+          <img src="${thumbImg}" alt="${esc(baseName)} ${esc(p.weight)}" loading="lazy">
         </div>
         <div class="nav-drop-info">
           <div class="nav-drop-title-row">
-            <span class="nav-drop-title">${esc(p.name)} (${p.weight})</span>
+            <span class="nav-drop-title">${esc(baseName)} (${esc(p.weight)})</span>
             <span class="nav-drop-badge">${badgeText}</span>
           </div>
           <div class="nav-drop-price-row">

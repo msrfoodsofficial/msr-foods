@@ -52,7 +52,7 @@ const PRODUCTS = [
     badge: "Best Value",
     maxQty: 20,
     img: {
-      front: "assets/images/products/1kg.webp",
+      front: "assets/images/products/1kg.webp?v=2",
       back: "assets/images/products/back.webp",
       pair: "assets/images/products/pair.webp"
     },
@@ -79,7 +79,7 @@ const PRODUCTS = [
     badge: "✨ New Starter Size",
     maxQty: 20,
     img: {
-      front: "assets/images/products/250g.webp",
+      front: "assets/images/products/250g.webp?v=2",
       back: "assets/images/products/back.webp",
       pair: "assets/images/products/pair.webp"
     },
@@ -212,6 +212,7 @@ const FAQS = [
 ];
 
 if (typeof window !== "undefined") {
+  window.DEFAULT_PRODUCTS = PRODUCTS.slice();
   window.PRODUCTS = PRODUCTS;
   window.INGREDIENTS = INGREDIENTS;
   window.NUTRITION_FACTS = NUTRITION_FACTS;

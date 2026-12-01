@@ -51,14 +51,37 @@ function getProductsApiEndpoint() {
   return "/api/products";
 }
 
+function mergeWithDefaultProducts(list) {
+  const defaults = (typeof window !== "undefined" && Array.isArray(window.DEFAULT_PRODUCTS))
+    ? window.DEFAULT_PRODUCTS
+    : [];
+  if (!Array.isArray(list)) return [];
+  return list.map(item => {
+    if (!item) return item;
+    const def = defaults.find(d => d.id === item.id || (d.slug && d.slug === item.slug));
+    if (!def) return item;
+    return {
+      ...def,
+      ...item,
+      shortDesc: item.shortDesc || def.shortDesc || item.subtitle || def.subtitle || "",
+      fullDesc: item.fullDesc || def.fullDesc || "",
+      packaging: item.packaging || def.packaging || "",
+      shelfLife: item.shelfLife || def.shelfLife || "",
+      note: item.note !== undefined ? item.note : (def.note || ""),
+      subtitle: item.subtitle || def.subtitle || ""
+    };
+  });
+}
+
 async function syncProductsRemote(force = false) {
   const lastSync = Number(Store.get("app_products_last_sync") || 0);
   const cached = Store.get("app_products");
 
   // Reuse local cache within 60s to shield API quota while keeping storefront fresh
   if (!force && cached && Array.isArray(cached) && cached.length > 0 && (Date.now() - lastSync < 60000)) {
-    window.PRODUCTS = cached;
-    return cached;
+    const mergedCached = mergeWithDefaultProducts(cached);
+    window.PRODUCTS = mergedCached;
+    return mergedCached;
   }
 
   try {
@@ -67,11 +90,12 @@ async function syncProductsRemote(force = false) {
     if (res.ok) {
       const serverProds = await res.json();
       if (Array.isArray(serverProds) && serverProds.length > 0) {
-        window.PRODUCTS = serverProds;
-        Store.set("app_products", serverProds);
+        const merged = mergeWithDefaultProducts(serverProds);
+        window.PRODUCTS = merged;
+        Store.set("app_products", merged);
         Store.set("app_products_last_sync", Date.now());
         if (typeof renderProductsGrid === "function") renderProductsGrid();
-        return serverProds;
+        return merged;
       }
     }
   } catch (e) {
@@ -148,7 +172,7 @@ function getProducts() {
   const deletedIds = Store.get("app_deleted_products") || [];
   let stored = Store.get("app_products");
   if (stored && Array.isArray(stored) && stored.length > 0) {
-    stored = stored.filter(p => !deletedIds.includes(p.id));
+    stored = mergeWithDefaultProducts(stored.filter(p => !deletedIds.includes(p.id)));
     window.PRODUCTS = stored;
     return stored;
   }

@@ -195,7 +195,7 @@ function prodCard(p) {
       </a>
       <div class="pc-body">
         <h3><a href="#/product/${p.slug}" style="color:inherit;text-decoration:none">${p.title.replace(/\s*\([^)]*\)\s*$/, "")}</a> <span class="pc-w">(${p.weight})</span></h3>
-        <p>${p.shortDesc}</p>
+        <p>${esc(p.shortDesc || p.subtitle || p.fullDesc || "")}</p>
         <div class="price">
           ${promo ? `
             <span style="color:#6ee7b7">${money(promo.promoPrice)}</span>

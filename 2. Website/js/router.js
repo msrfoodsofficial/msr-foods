@@ -762,7 +762,8 @@ views.product = (slug) => {
     : [(p.img && (p.img.front || p.img.pair)) || "assets/images/products/front.webp"];
   const imgSrc = gallery[0];
   const promo = (!isOutOfStock && typeof getBestPromoForProduct === "function") ? getBestPromoForProduct(p) : null;
-  const cdTarget = (promo && promo.coupon && promo.coupon.expiresAt) || (window.BRAND_CONFIG && window.BRAND_CONFIG.launchOffer && window.BRAND_CONFIG.launchOffer.endDate) || "2026-11-30";
+  const cdTarget = (promo && promo.coupon && promo.coupon.expiresAt) ? String(promo.coupon.expiresAt).trim() : "";
+  const hasActiveCountdown = !isOutOfStock && !!promo && !!cdTarget && (typeof isCouponExpiredClient !== "function" || !isCouponExpiredClient(cdTarget));
 
   // 3 Primary Jar Sizes in requested order: 500g, 1KG, 250g
   const sizeKeys = [
@@ -822,12 +823,12 @@ views.product = (slug) => {
                   <small>${p.netWeight}</small>
                 `}
               </div>
-              ${!isOutOfStock ? `
+              ${hasActiveCountdown ? `
                 <div class="pdp-launch-bar" id="pdpCountdown" data-end="${esc(cdTarget)}" role="timer" aria-live="polite">
                   <div class="pdp-lb-head">
                     <div class="pdp-lb-badge">
                       <span class="pdp-lb-dot"></span>
-                      <strong>Launch Offer (20% OFF)</strong>
+                      <strong>${esc((promo.coupon && promo.coupon.title) || "Special Offer")}${promo.badgeText ? ` (${esc(promo.badgeText)})` : ""}</strong>
                     </div>
                     <span class="pdp-lb-urgency">⚡ Ends in:</span>
                   </div>

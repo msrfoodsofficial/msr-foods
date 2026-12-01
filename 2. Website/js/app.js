@@ -152,16 +152,22 @@ function shell() {
     : `<span class="logo-txt">${L.textFallback || B.name}</span>`;
 
   // Render Shop Dropdown Menu Items
-  const prods = window.PRODUCTS || [];
+  const prods = (typeof getProducts === "function") ? getProducts() : (window.PRODUCTS || []);
   const shopDropItemsHtml = prods.map(p => {
-    const isPack = p.id === "msr-pack3";
+    const isPack = p.id === "msr-bundle-3" || p.id === "msr-pack3";
     const badgeText = isPack
       ? "Luxury Gift Box"
       : (p.weight === "500g" ? "Most Popular" : (p.weight === "1kg" ? "Best Value" : "Starter Jar"));
+    const thumbImg = (typeof getProductGallery === "function")
+      ? getProductGallery(p)[0]
+      : ((p.img && (p.img.front || p.img.pair)) || p.image || "assets/images/products/front.webp");
+    const promo = (typeof getBestPromoForProduct === "function") ? getBestPromoForProduct(p) : null;
+    const displayPrice = promo ? promo.promoPrice : p.price;
+    const origPrice = promo ? promo.originalPrice : p.comparePrice;
     return `
       <a href="#/product/${p.slug}" class="nav-drop-item">
         <div class="nav-drop-thumb">
-          <img src="${p.image}" alt="${esc(p.name)} ${p.weight}" loading="lazy">
+          <img src="${thumbImg}" alt="${esc(p.name)} ${p.weight}" loading="lazy">
         </div>
         <div class="nav-drop-info">
           <div class="nav-drop-title-row">
@@ -169,8 +175,8 @@ function shell() {
             <span class="nav-drop-badge">${badgeText}</span>
           </div>
           <div class="nav-drop-price-row">
-            <span class="nav-drop-price">${money(p.price)}</span>
-            ${p.origPrice ? `<span class="nav-drop-orig">${money(p.origPrice)}</span>` : ""}
+            <span class="nav-drop-price">${money(displayPrice)}</span>
+            ${origPrice ? `<span class="nav-drop-orig">${money(origPrice)}</span>` : ""}
           </div>
         </div>
       </a>
@@ -677,15 +683,16 @@ function initProductCountdown() {
   const box = document.getElementById("pdpCountdown");
   if (!box) return;
 
-  const endAttr = box.getAttribute("data-end");
+  const endAttr = (box.getAttribute("data-end") || "").trim();
   let endTs = 0;
   if (endAttr) {
     endTs = /^\d{4}-\d{2}-\d{2}$/.test(endAttr)
       ? new Date(`${endAttr}T23:59:59+05:00`).getTime()
       : new Date(endAttr).getTime();
   }
-  if (!endTs || isNaN(endTs)) {
-    endTs = new Date("2026-11-30T23:59:59+05:00").getTime();
+  if (!endTs || isNaN(endTs) || endTs <= Date.now()) {
+    box.style.display = "none";
+    return;
   }
 
   const elDays = document.getElementById("cd-days");
@@ -699,13 +706,15 @@ function initProductCountdown() {
 
   function tick() {
     const now = Date.now();
-    let diff = endTs - now;
+    const diff = endTs - now;
 
-    // If target date has passed, keep urgency active by counting down to midnight tonight
     if (diff <= 0) {
-      const midnight = new Date();
-      midnight.setHours(23, 59, 59, 999);
-      diff = Math.max(0, midnight.getTime() - now);
+      if (_pdpTimerInterval) {
+        clearInterval(_pdpTimerInterval);
+        _pdpTimerInterval = null;
+      }
+      box.style.display = "none";
+      return;
     }
 
     const d = Math.floor(diff / (1000 * 60 * 60 * 24));

@@ -105,10 +105,15 @@ const PRODUCTS = [
     badge: "🎁 Pack of 3 / Luxury Gift Box",
     maxQty: 10,
     img: {
-      front: "assets/images/products/pair.webp",
-      back: "assets/images/products/back.webp",
-      pair: "assets/images/products/pair.webp"
+      front: "assets/images/products/pack3-1.webp",
+      back: "assets/images/products/pack3-2.webp",
+      pair: "assets/images/products/pack3-3.webp"
     },
+    gallery: [
+      "assets/images/products/pack3-1.webp",
+      "assets/images/products/pack3-2.webp",
+      "assets/images/products/pack3-3.webp"
+    ],
     shortDesc: "Exclusive Pack of 3 Luxury Gift Box containing all 3 sizes: 250g, 500g, and 1kg in premium gift packaging with special double discount.",
     fullDesc: "Experience the complete MSR Natural Foods collection in our exclusive Pack of 3 Luxury Gift Box. Contains all three signature jars: the 250g Starter Jar (perfect for desk and travel), the 500g Everyday Jar (pantry best-seller), and the 1kg Family Pack (maximum nutrition for the whole household) — beautifully presented in premium gift packaging with double freshness seals on every jar.",
     packaging: "Premium Luxury Gift Box packaging with 3 individually sealed airtight jars",
